@@ -1,9 +1,9 @@
 /* GymLog CRUSH 0.75.9 — self-contained startup shell.
    The full JS needed to boot is in index.html, preventing a single delayed
    external module from blocking the app. Optional assets never block install. */
-const CACHE='gymlog-crush-multiuser-test-v07907';
-const RELEASE_VERSION='BETA 0.79.7';
-const RELEASE_NOTES=["Przerwa od pierwszej serii i komunikat o jej zakończeniu.","Połączenie siłowni właściciela w Total-Zdrofit.","Edycja historii seriami i zakresy dla nowych siłowni.","Lista ćwiczeń i odkładanie na później w aktualnym treningu.","Podsumowanie serii przed zakończeniem treningu.","Odświeżona mapa obciążenia mięśni.","Poprzedni wynik serii, status historii i nowy wpis snu."];
+const CACHE='gymlog-crush-multiuser-test-v07908';
+const RELEASE_VERSION='BETA 0.79.8';
+const RELEASE_NOTES=["Automatyczna synchronizacja ukończonego treningu ze zgodnym szkicem w chmurze.","Przerwa od pierwszej serii i komunikat o jej zakończeniu.","Połączenie siłowni właściciela w Total-Zdrofit.","Edycja historii seriami i zakresy dla nowych siłowni.","Lista ćwiczeń i odkładanie na później w aktualnym treningu.","Podsumowanie serii przed zakończeniem treningu.","Odświeżona mapa obciążenia mięśni.","Poprzedni wynik serii, status historii i nowy wpis snu."];
 const SHELL=['./index.html'];
 const OPTIONAL=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png','./header-logo.png','./header-logo-female.png'];
 self.addEventListener('install',event=>{

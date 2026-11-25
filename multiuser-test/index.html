@@ -4984,7 +4984,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
     <div class="gl751-redline"></div>
     <div class="gl751-tagline">READY TO TRAIN</div>
   </div>
-  <span class="gl751-version">BETA 0.79.7</span>
+  <span class="gl751-version">BETA 0.79.8</span>
   <span class="gl751-progress"><i></i></span>
   <span class="gl753-powered">Powered by Stephan.os</span>
 </div>
@@ -4995,7 +4995,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
 <script id="gl751-splash-manager">
 (function(){
   'use strict';
-  var VERSION='0.79.7';
+  var VERSION='0.79.8';
   var KEY='GYMLOG_CRUSH_LAST_SPLASH_VERSION';
   var splash=document.getElementById('gl751Splash');
   var app=document.getElementById('app');
@@ -5908,7 +5908,12 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
   };
   root.gl76SyncNow=async function(){
     var user=api.user(),request=++syncRequest;
-    try{var ok=await api.sync();if(user!==api.user()||request!==syncRequest)return;paintSync(ok?'':'Synchronizacja nie została potwierdzona. Sprawdź połączenie i status zapisu.');}
+    try{
+      var ok=await api.sync();if(user!==api.user()||request!==syncRequest)return;
+      if(ok){remote=null;remoteUser='';paintSync();return;}
+      var status=api.status();
+      paintSync(status.conflict?'Telefon i chmura wymagają porównania. Wybierz „Porównaj z chmurą”, aby zobaczyć różnice.':status.online?'Zapis nadal czeka na potwierdzenie z chmury.':'Brak internetu. Zmiany czekają na urządzeniu.');
+    }
     catch(e){if(user===api.user()&&request===syncRequest)paintSync(String(e.message||e));}
   };
   root.GymLogWorkspace={adapter:function(){return api;},hasUnsavedChanges:function(){try{if(ctx&&(el('gl76Exercise0')||el('gl78Name0')))capture();return changed();}catch(e){return true;}},install:function(adapter){api=adapter;M=root.GymLogPlanStore;
@@ -6060,11 +6065,66 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     });
     return {state:next,added:added};
   }
+  function matchesFinishedDraft(local,remote){
+    var M=root.GymLogPlanStore,draft=remote.draft;
+    function equal(a,b){return M.stable(a)===M.stable(b);}
+    if(local.draft!==null||!draft||typeof draft.workoutId!=='string'||!draft.workoutId.trim()||!Array.isArray(draft.exercises)||!draft.exercises.length)return false;
+    var sameId=function(w){return w.workoutId===draft.workoutId;};
+    var matches=local.logs.filter(sameId),previous=remote.logs.filter(sameId);
+    if(matches.length!==1||previous.length>1)return false;
+    var done=matches[0],finish=Date.parse(done.finishedAt),start=Date.parse(draft.createdAt);
+    if(!Number.isFinite(finish)||!Number.isFinite(start)||finish<start||draft.finishedAt||done.testMode)return false;
+    if(draft.lastActivityAt&&!(Date.parse(draft.lastActivityAt)<=Date.parse(done.lastActivityAt)&&Date.parse(done.lastActivityAt)<=finish))return false;
+    if(previous.length&&!equal(previous[0],done))return false;
+    if(!equal(local.logs.filter(w=>!sameId(w)),remote.logs.filter(w=>!sameId(w))))return false;
+    if(!Array.isArray(done.exercises)||done.exercises.length!==draft.exercises.length)return false;
+    // Roll back only the fields written on advancing/finishing a workout.
+    // A changed note, load, exercise or earlier set must still require review.
+    var projection=M.copy(done);
+    for(var key of ['index','lastActivityAt','durationSeconds','finishedAt']){
+      delete projection[key];
+      if(Object.hasOwn(draft,key))projection[key]=draft[key];
+    }
+    for(var i=0;i<draft.exercises.length;i++){
+      var old=draft.exercises[i],ex=projection.exercises[i];
+      if(!Array.isArray(old.sets)||!Array.isArray(ex.sets)||old.sets.length>ex.sets.length)return false;
+      ex.sets=ex.sets.slice(0,old.sets.length);
+      for(var field of ['reportLast','muscleGroupsSnapshot'])if(!Object.hasOwn(old,field))delete ex[field];
+    }
+    if(!equal(projection,draft))return false;
+    var expectedText={},expectedSets={};
+    done.exercises.forEach(function(ex){
+      if(!ex.name||ex.excludeProgression||ex.isSubstitute||!ex.sets.length)return;
+      var sets=ex.sets.filter(s=>s&&s.line&&!/pominięte|pominiete/i.test(s.line));
+      if(!sets.length)return;
+      expectedText[ex.name]=done.date+': '+sets.map(s=>s.line).join('; ');
+      expectedSets[ex.name]=sets.map(s=>Object.assign({},s,{n:''}));
+    });
+    function validCache(phone,cloud,expected){
+      phone=phone||{};cloud=cloud||{};
+      return Object.keys(Object.assign({},phone,cloud)).every(function(name){
+        return equal(phone[name],cloud[name])||(Object.hasOwn(expected,name)&&equal(phone[name],expected[name]));
+      });
+    }
+    for(var [field,expected] of [['lastByExercise',expectedText],['lastSetsByExercise',expectedSets]]){
+      if(!validCache(local[field],remote[field],expected))return false;
+      var byGym=field+'ByGym',phone=local[byGym]||{},cloud=remote[byGym]||{};
+      for(var gym of Object.keys(Object.assign({},phone,cloud))){
+        if(gym===done.gym){if(!validCache(phone[gym],cloud[gym],expected))return false;}
+        else if(!equal(phone[gym],cloud[gym]))return false;
+      }
+    }
+    return true;
+  }
   function appendOnlyState(local,remote){
     var M=root.GymLogPlanStore,ignored=['logs','cardioSessions','lastMeta','lastByExercise','lastSetsByExercise','lastByExerciseByGym','lastSetsByExerciseByGym'];
     if(local.planStoreV1&&remote.planStoreV1){
       var a=M.isolateMachines(local.planStoreV1,root.GymLogClientGyms.machine),b=M.isolateMachines(remote.planStoreV1,root.GymLogClientGyms.machine);
       if(M.stable(a)===M.stable(b)&&M.stable(M.legacy(local))===M.stable(M.project(local.planStoreV1))&&M.stable(M.legacy(remote))===M.stable(M.project(remote.planStoreV1)))ignored=ignored.concat(['planStoreV1','ownerPlansV1','ownerPlansByGymV1','planOverrides','planOverridesByGym','glSharedOwnerModesV1','glSharedOwnerTargetsV1']);
+    }
+    if(remote.draft){
+      if(!Array.isArray(local.logs)||!Array.isArray(remote.logs)||!matchesFinishedDraft(local,remote))return false;
+      ignored.push('draft');
     }
     var keys=Array.from(new Set(Object.keys(local).concat(Object.keys(remote))));
     if(keys.some(function(k){return !ignored.includes(k)&&M.stable(local[k])!==M.stable(remote[k]);}))return false;
@@ -6107,7 +6167,7 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     amount=Number(String(amount).replace(',','.'));if(!Number.isFinite(amount)||amount<.1||amount>100||Math.abs(Math.round(amount*1000)-amount*1000)>1e-7)throw Error('Skok ciężaru musi wynosić 0,1–100 kg (do trzech miejsc po przecinku).');
     var n=Math.round(((Number(raw)||0)+Number(direction)*amount)*1000)/1000;if(!bodyweight)n=Math.max(0,n);if(Math.abs(n)>800)throw Error('Sprawdź ciężar — przekroczono 800 kg.');return String(n);
   }
-  root.GymLogReliability={profileVersion:profileVersion,entries:entries,undo:undo,step:step,changeWeight:changeWeight,version:'BETA 0.79.7',notes:["Przerwa od pierwszej serii i komunikat o jej zakończeniu.","Połączenie siłowni właściciela w Total-Zdrofit.","Edycja historii seriami i zakresy dla nowych siłowni.","Lista ćwiczeń i odkładanie na później w aktualnym treningu.","Podsumowanie serii przed zakończeniem treningu.","Odświeżona mapa obciążenia mięśni.","Poprzedni wynik serii, status historii i nowy wpis snu."]};
+  root.GymLogReliability={profileVersion:profileVersion,entries:entries,undo:undo,step:step,changeWeight:changeWeight,version:'BETA 0.79.8',notes:["Automatyczna synchronizacja ukończonego treningu ze zgodnym szkicem w chmurze.","Poprawiony zapis kopii przy konflikcie synchronizacji.","Przerwa od pierwszej serii i komunikat o jej zakończeniu.","Połączenie siłowni właściciela w Total-Zdrofit.","Edycja historii seriami i zakresy dla nowych siłowni.","Lista ćwiczeń i odkładanie na później w aktualnym treningu.","Podsumowanie serii przed zakończeniem treningu.","Odświeżona mapa obciążenia mięśni.","Poprzedni wynik serii, status historii i nowy wpis snu."]};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -6118,20 +6178,21 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
   var MESSAGE='Brakuje miejsca na zapis kopii planu. Plan i treningi zachowano. Wyeksportuj kopię w Ustawienia → Dane i pomoc. Nie usuwaj aplikacji ani jej danych.';
   function quota(e){return !!e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota.*exceed|exceed.*quota/i.test(String(e.message||e)));}
   function message(e){return quota(e)?MESSAGE:String(e&&e.message||e);}
-  function idbVault(factory){
+  function idbVault(factory,conflicts){
+    var table=conflicts?'conflicts':'plans';
     var opening=null;
     function open(){
       if(opening)return opening;
       opening=new Promise(function(resolve,reject){
-        var request,abandoned=false;try{request=factory.open('GymLogLocalBackups',1);}catch(e){reject(e);return;}
-        request.onupgradeneeded=function(){var db=request.result;if(!db.objectStoreNames.contains('plans')){var s=db.createObjectStore('plans',{keyPath:'id'});s.createIndex('user','user');}};
+        var request,abandoned=false;try{request=factory.open(conflicts?'GymLogSyncBackups':'GymLogLocalBackups',1);}catch(e){reject(e);return;}
+        request.onupgradeneeded=function(){var db=request.result;if(!db.objectStoreNames.contains(table)){var s=db.createObjectStore(table,{keyPath:'id'});s.createIndex('user','user');}};
         request.onerror=function(){opening=null;reject(request.error||Error('Nie udało się otworzyć magazynu kopii.'));};
         request.onblocked=function(){abandoned=true;opening=null;reject(Error('Inna karta blokuje magazyn kopii. Zamknij pozostałe karty GymLog i ponów zapis.'));};
         request.onsuccess=function(){var db=request.result;if(abandoned){db.close();return;}db.onversionchange=function(){db.close();opening=null;};resolve(db);};
       }).catch(function(e){opening=null;throw e;});return opening;
     }
     async function run(mode,action){var db=await open();return new Promise(function(resolve,reject){
-      var tx,result;try{tx=db.transaction('plans',mode);var r=action(tx.objectStore('plans'));r.onsuccess=function(){result=r.result;};}catch(e){reject(e);return;}
+      var tx,result;try{tx=db.transaction(table,mode);var r=action(tx.objectStore(table));r.onsuccess=function(){result=r.result;};}catch(e){reject(e);return;}
       tx.oncomplete=function(){resolve(result);};tx.onabort=tx.onerror=function(){reject(tx.error||r&&r.error||Error('Nie zapisano kopii planu. Dotychczasowe dane zachowano.'));};
     });}
     return {put:function(value){return run('readwrite',function(s){return s.put(value);});},get:function(id){return run('readonly',function(s){return s.get(id);});},list:function(user){return run('readonly',function(s){return s.index('user').getAll(user);});}};
@@ -6139,8 +6200,24 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
   function create(a){
     function key(user){if(!user)throw Error('Brak konta do zapisu kopii.');return 'GYMLOG_CRUSH_COACH_BACKUPS_'+user;}
     function digest(v){return root.GymLogPlanStore.digest(v);}
-    async function verified(record){await a.vault.put(record);var found=await a.vault.get(record.id);if(!found||found.user!==record.user||found.raw!==record.raw)throw Error('Nie potwierdzono kopii planu. Dotychczasowe dane zachowano.');}
+    async function verified(record,vault){vault=vault||a.vault;await vault.put(record);var found=await vault.get(record.id);if(!found||found.user!==record.user||found.raw!==record.raw)throw Error('Nie potwierdzono kopii planu. Dotychczasowe dane zachowano.');}
     return {
+      saveConflict:async function(user,snapshot){
+        if(!user||!snapshot.state||!snapshot.remote)throw Error('Brak danych do zapisania obu kopii.');
+        var raw=JSON.stringify(snapshot);
+        try{
+          if(a.conflictVault){
+            var id=user+':'+snapshot.remote.sync_revision+':'+digest(JSON.stringify(snapshot.state));
+            await verified({id:id,user:user,raw:raw},a.conflictVault);
+          }else{
+            var k='GYMLOG_CRUSH_SYNC_CONFLICT_'+user;
+            a.storage.setItem(k,raw);
+            if(a.storage.getItem(k)!==raw)throw Error('Nie potwierdzono zapisu obu kopii.');
+          }
+        }catch(e){
+          throw Error((quota(e)?'Brakuje miejsca na kopie synchronizacji.':'Nie potwierdzono zapisu kopii synchronizacji.')+' Zachowaj eksport lokalny i eksport z chmury. Wstrzymano zmianę danych.');
+        }
+      },
       saveCoach:async function(user,snapshot){
         var k=key(user),raw=a.storage.getItem(k),at=new Date(a.now()).toISOString(),body=JSON.stringify({createdAt:at,state:snapshot});
         try{
@@ -6169,8 +6246,8 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     };
   }
   var service=null;
-  function current(){if(!service)service=create({storage:root.localStorage,vault:root.indexedDB?idbVault(root.indexedDB):null,now:Date.now});return service;}
-  root.GymLogStorage={create:create,idbVault:idbVault,message:message,isQuota:quota,saveCoach:function(user,snapshot){return current().saveCoach(user,snapshot);},listCoach:function(user){return current().listCoach(user);}};
+  function current(){if(!service)service=create({storage:root.localStorage,vault:root.indexedDB?idbVault(root.indexedDB):null,conflictVault:root.indexedDB?idbVault(root.indexedDB,true):null,now:Date.now});return service;}
+  root.GymLogStorage={create:create,idbVault:idbVault,message:message,isQuota:quota,saveConflict:function(user,snapshot){return current().saveConflict(user,snapshot);},saveCoach:function(user,snapshot){return current().saveCoach(user,snapshot);},listCoach:function(user){return current().listCoach(user);}};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -10108,7 +10185,7 @@ window.makeReport = makeReport;
 
 
 /* ===== PWA migration layer ===== */
-VERSION="BETA 0.79.7";
+VERSION="BETA 0.79.8";
 
 /* Scriptable patches are not executed in the PWA. */
 runInstalledAppUpdates = function(){};
@@ -19198,7 +19275,7 @@ if(typeof window.glAdminExportWorkout==="function"){
    0.71.9 — FINAL BUILD VERSION + HEADER CLEANUP
    ====================================================================== */
 (function(){
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 
   function gl119RoleLabel(){
     var p=window.GL_PROFILE||{};
@@ -19244,7 +19321,7 @@ if(typeof window.glAdminExportWorkout==="function"){
 
   var gl119BaseHome=window.home;
   window.home=home=function(){
-    VERSION="BETA 0.79.7";
+    VERSION="BETA 0.79.8";
     var r=gl119BaseHome.apply(this,arguments);
     requestAnimationFrame(function(){
       requestAnimationFrame(gl119FixStartHeader);
@@ -19384,7 +19461,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   /* Keep the final runtime version stable. */
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -19678,7 +19755,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return r;
   };
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -19981,7 +20058,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl122IsImpersonating=gl122IsImpersonating;
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -20055,7 +20132,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   });
 
   window.gl123ApplyPortrait=gl123ApplyPortrait;
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -20300,7 +20377,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return r;
   };
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -20433,7 +20510,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     try{glScheduleAuthRetry(400);}catch(e){}
   });
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -20595,7 +20672,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return gl126BaseDownload.call(this,log,logs,index,profile);
   };
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -21861,7 +21938,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   window.gl113OwnerPlanEditor=gl127OwnerPlanEditor;
   window.gl114OwnerPlanEditor=gl127OwnerPlanEditor;
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -22004,7 +22081,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl128ApplyOwnerPlanLast=gl128ApplyOwnerPlanLast;
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -22036,7 +22113,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl129RemoveOwnerDuplicateLast=gl129RemoveOwnerDuplicateLast;
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -22446,7 +22523,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   /* The structured 0.72.7 code importer already calls glPlanTextToConfig,
      so it automatically receives first-class warmups after this override. */
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -22740,7 +22817,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     }
   };
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -22851,7 +22928,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return list;
   };
 
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -22953,7 +23030,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   // Diagnostic helpers: no persistent state and no backend writes.
   window.gl133RepositionBottomNav=gl133OnResume;
   window.gl133PortalBottomNav=gl133PortalNav;
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -23223,7 +23300,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     }
     return saveSubBase.apply(this,arguments);
   };
-  VERSION="BETA 0.79.7";
+  VERSION="BETA 0.79.8";
 })();
 
 
@@ -24415,7 +24492,7 @@ clonePlanForGymV31=function(plan,gym){
   // A concurrent edit while the request is in flight always remains dirty.
   var resolving=false,recovering=false,previousPush=glPushCloudState;
   glPushCloudState=window.glPushCloudState=async function(){
-    var ok=await previousPush.apply(this,arguments);if(ok||recovering)return ok;
+    var ok=await previousPush.apply(this,arguments);if(ok||recovering||resolving)return ok;
     var uid=user(),store=STORE,epoch=GL74_LOCAL_MUTATION;
     if(!accountReady()||!GL_AUTH_READY||GL_CLOUD_APPLYING||!navigator.onLine||current||data.draft||data.storageError||!conflict())return false;
     recovering=true;
@@ -24424,8 +24501,17 @@ clonePlanForGymV31=function(plan,gym){
       var row=await glFetchRemoteState(uid);
       if(uid!==user()||store!==STORE||epoch!==GL74_LOCAL_MUTATION||current||data.draft||!accountReady())return false;
       var state=glSanitizeState(),rev=Number(row.sync_revision);
-      if(!Number.isSafeInteger(rev)||rev<1||!window.GymLogTraining.appendOnlyState(state,row.state||{}))return false;
-      localStorage.setItem(gl74ConflictBackupKey(uid),JSON.stringify({detectedAt:new Date().toISOString(),state:state,remote:row,operation:'verified-append-only-recovery'}));
+      if(!Number.isSafeInteger(rev)||rev<1||!row.state)return false;
+      if(M.stable(state)===M.stable(row.state)){
+        // A previous upload can commit even when the device loses the reply.
+        localStorage.setItem(glRevisionKey(uid),String(rev));
+        localStorage.setItem(glDirtyKey(uid),'0');
+        GL74_SYNC_CONFLICT=null;window.gl76CloudConfirmed(rev);glSetSync('ok','Potwierdzono zgodność z chmurą');
+        return true;
+      }
+      if(!window.GymLogTraining.appendOnlyState(state,row.state))return false;
+      await window.GymLogStorage.saveConflict(uid,{detectedAt:new Date().toISOString(),state:state,remote:row,operation:'verified-append-only-recovery'});
+      if(uid!==user()||store!==STORE||epoch!==GL74_LOCAL_MUTATION||current||data.draft||!accountReady()||!conflict())return false;
       var rows=await glApi('/rest/v1/user_app_state?user_id=eq.'+encodeURIComponent(uid)+'&sync_revision=eq.'+rev,{method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({state:state,schema_version:1,client_updated_at:new Date().toISOString()})});
       if(uid!==user()||store!==STORE)return false;
       if(!Array.isArray(rows)||rows.length!==1||!Number.isSafeInteger(Number(rows[0].sync_revision))||Number(rows[0].sync_revision)<=rev)return false;
@@ -24437,8 +24523,9 @@ clonePlanForGymV31=function(plan,gym){
       return epoch===GL74_LOCAL_MUTATION;
     }catch(e){return false;}finally{recovering=false;}
   };
+  window.glSyncResolutionBusy=function(){return resolving||recovering;};
   window.gl80MergeHistory=async function(){
-    if(resolving)return;resolving=true;
+    if(resolving||recovering)return;resolving=true;
     var uid=user(),store=STORE,epoch=GL74_LOCAL_MUTATION;
     function unchanged(){if(!uid||uid!==user()||STORE!==store||epoch!==GL74_LOCAL_MUTATION||current||data.draft)throw Error('Konto lub trening zmieniły się. Porównaj ponownie.');}
     try{
@@ -24450,7 +24537,8 @@ clonePlanForGymV31=function(plan,gym){
       if(!count){alert('Wszystkie treningi są już w chmurze. Plany i pozostałe różnice pozostają do porównania.');return;}
       if(!confirm('Dodać do chmury brakujące sesje: '+merged.added.logs+' siłowych i '+merged.added.cardioSessions+' cardio?\n\nIstniejące treningi i plany w obu wersjach pozostaną zachowane. Konflikt pozostałych danych nie zostanie rozstrzygnięty. Ranking korzysta z zapisów chmurowych.'))return;
       unchanged();
-      localStorage.setItem(gl74ConflictBackupKey(uid),JSON.stringify({detectedAt:new Date().toISOString(),state:glSanitizeState(),remote:row,operation:'history-only-merge'}));
+      await window.GymLogStorage.saveConflict(uid,{detectedAt:new Date().toISOString(),state:glSanitizeState(),remote:row,operation:'history-only-merge'});
+      unchanged();
       var rows=await glApi('/rest/v1/user_app_state?user_id=eq.'+encodeURIComponent(uid)+'&sync_revision=eq.'+rev,{method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({state:merged.state,schema_version:1,client_updated_at:new Date().toISOString()})});
       if(uid!==user()||STORE!==store)return;
       if(!Array.isArray(rows)||rows.length!==1||!Number.isSafeInteger(Number(rows[0].sync_revision))||Number(rows[0].sync_revision)<=rev)throw Error('Chmura zmieniła się. Nie nadpisano nowszej wersji; porównaj ponownie.');
@@ -24463,9 +24551,9 @@ clonePlanForGymV31=function(plan,gym){
     }catch(e){alert(String(e.message||e));}finally{resolving=false;}
   };
   window.gl74ResolveConflict=async function(choice){
-    if(resolving||!['local','cloud'].includes(choice))return;
+    if(resolving||recovering||!['local','cloud'].includes(choice))return;
     resolving=true;var uid=user(),epoch=GL74_LOCAL_MUTATION,store=STORE;
-    function unchanged(){if(!uid||uid!==user()||STORE!==store||GL74_LOCAL_MUTATION!==epoch)throw Error('Dane lub konto zmieniły się. Porównaj wersje ponownie.');}
+    function unchanged(){if(!uid||uid!==user()||STORE!==store||GL74_LOCAL_MUTATION!==epoch||current||data.draft||data.storageError)throw Error('Dane lub konto zmieniły się. Porównaj wersje ponownie.');}
     try{
       if(!GL74_SYNC_CONFLICT||GL74_SYNC_CONFLICT.uid!==uid)throw Error('Nie ma konfliktu do rozstrzygnięcia.');
       if(!navigator.onLine||current||data.draft)throw Error('Połącz się z internetem i dokończ rozpoczęty trening.');
@@ -24476,7 +24564,8 @@ clonePlanForGymV31=function(plan,gym){
       var counts=M.compareStates(data,row.state||{});
       if(!confirm('Wybrać CAŁĄ wersję '+(choice==='cloud'?'z chmury':'lokalną')+'?\n\nTylko na urządzeniu: '+counts.localOnly.length+' treningów. Tylko w chmurze: '+counts.remoteOnly.length+'. Różne zapisy: '+counts.different.length+'.\n\nDrugi zestaw zostanie zastąpiony. Najpierw wykonaj eksport obu wersji.'))return;
       unchanged();
-      localStorage.setItem(gl74ConflictBackupKey(uid),JSON.stringify({detectedAt:new Date().toISOString(),state:glSanitizeState(),remote:row}));
+      await window.GymLogStorage.saveConflict(uid,{detectedAt:new Date().toISOString(),state:glSanitizeState(),remote:row});
+      unchanged();
       if(choice==='cloud'){
         var next=glNormalizeState(M.copy(row.state||{})),old=data;
         // Persist before swapping the in-memory state. A quota error leaves the
@@ -24777,7 +24866,7 @@ clonePlanForGymV31=function(plan,gym){
     if(result&&result.profile){versions.set(result.profile,R.profileVersion(result.profile));if(source&&result.profile_version){versions.set(source,result.profile_version);if(c&&c.profile===source)c.gl79Version=result.profile_version;}}
     (result&&result.users||[]).forEach(function(profile){versions.set(profile,R.profileVersion(profile));});return result;
   };
-  function busy(){return !GL_AUTH_READY||!ready()||!!(window.GL82_PLAN_OPERATION||current||data.draft||window.GymLogWorkspace.hasUnsavedChanges()||document.getElementById('tr')||document.getElementById('gl86History')||['gl77Weight','gl77Sleep','gl78EditW'].some(function(id){var n=document.getElementById(id);return n&&String(n.value).trim();}));}
+  function busy(){return !GL_AUTH_READY||!ready()||!!(window.GL82_PLAN_OPERATION||(window.glSyncResolutionBusy&&window.glSyncResolutionBusy())||current||data.draft||window.GymLogWorkspace.hasUnsavedChanges()||document.getElementById('tr')||document.getElementById('gl86History')||['gl77Weight','gl77Sleep','gl78EditW'].some(function(id){var n=document.getElementById(id);return n&&String(n.value).trim();}));}
   function guardStart(fn){return function(){if(activationLock>Date.now()){warning('Trwa aktualizacja aplikacji. Poczekaj chwilę.');return;}return fn.apply(this,arguments);};}
   if(typeof window.startWorkout==='function')window.startWorkout=guardStart(window.startWorkout);
   if(typeof window.glManagedStartWorkout==='function')window.glManagedStartWorkout=glManagedStartWorkout=guardStart(window.glManagedStartWorkout);
@@ -24974,7 +25063,7 @@ clonePlanForGymV31=function(plan,gym){
 
 /* GL76_INSTALL_END */
 /* Local development candidate; not the unrecovered 0.75.16 archive. */
-VERSION="BETA 0.79.7";
+VERSION="BETA 0.79.8";
 
 /* 0.75.7: instant local boot. A network request must not hold the splash or
    replace a cached, resumable workout. No client data is cleared here. */

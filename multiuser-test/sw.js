@@ -1,9 +1,9 @@
 /* GymLog CRUSH 0.75.9 — self-contained startup shell.
    The full JS needed to boot is in index.html, preventing a single delayed
    external module from blocking the app. Optional assets never block install. */
-const CACHE='gymlog-crush-multiuser-test-v07909';
-const RELEASE_VERSION='BETA 0.79.9';
-const RELEASE_NOTES=["Czas aktywności, przerw i pauz oraz przewidywany koniec treningu.","Sugestie progresji na podstawie powtórzeń i RIR.","Rekordy ciężaru i powtórzeń z uwzględnieniem siłowni.","Pauza zatrzymuje czas treningu i odliczanie przerwy.","Status serii podpowiada ostatnią ocenę tego ćwiczenia.","Automatyczna synchronizacja ukończonego treningu ze zgodnym szkicem w chmurze.","Przerwa od pierwszej serii i komunikat o jej zakończeniu.","Połączenie siłowni właściciela w Total-Zdrofit.","Edycja historii seriami i zakresy dla nowych siłowni.","Lista ćwiczeń i odkładanie na później w aktualnym treningu.","Podsumowanie serii przed zakończeniem treningu.","Odświeżona mapa obciążenia mięśni.","Poprzedni wynik serii, status historii i nowy wpis snu."];
+const CACHE='gymlog-crush-multiuser-test-v07910';
+const RELEASE_VERSION='BETA 0.79.10';
+const RELEASE_NOTES=["Trening bez planu z licznikiem serii i czterema długościami przerwy. Za 30 min, 3 różne ćwiczenia i 9 serii otrzymasz 5 pkt. W historii zostanie tylko podsumowanie.","Timer w treningu z planem rusza po potwierdzeniu zapisu serii.","Prostsza synchronizacja i wyszukiwanie kopii treningów w ustawieniach.","Po aktualizacji zobaczysz tylko zmiany w tej wersji."];
 const SHELL=['./index.html'];
 const OPTIONAL=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png','./header-logo.png','./header-logo-female.png'];
 self.addEventListener('install',event=>{

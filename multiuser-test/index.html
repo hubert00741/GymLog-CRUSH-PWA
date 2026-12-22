@@ -4984,7 +4984,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
     <div class="gl751-redline"></div>
     <div class="gl751-tagline">READY TO TRAIN</div>
   </div>
-  <span class="gl751-version">BETA 0.79.9</span>
+  <span class="gl751-version">BETA 0.79.10</span>
   <span class="gl751-progress"><i></i></span>
   <span class="gl753-powered">Powered by Stephan.os</span>
 </div>
@@ -4995,7 +4995,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
 <script id="gl751-splash-manager">
 (function(){
   'use strict';
-  var VERSION='0.79.9';
+  var VERSION='0.79.10';
   var KEY='GYMLOG_CRUSH_LAST_SPLASH_VERSION';
   var splash=document.getElementById('gl751Splash');
   var app=document.getElementById('app');
@@ -5003,6 +5003,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
   var reduced=false;
   try{reduced=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
   var last='';try{last=localStorage.getItem(KEY)||'';}catch(e){}
+  window.glPreviousSplashVersion=last;
   var firstOrUpdated=last!==VERSION;
   var GENDER_KEY='GYMLOG_CRUSH_LAST_LAUNCH_GENDER';
   var tagline=splash.querySelector('.gl751-tagline');
@@ -5244,6 +5245,71 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
 #app .gl86-history .gl86-remove {display:flex;align-items:center;gap:9px;font-weight:400}
 #app .gl86-history .gl86-remove input {width:18px;height:18px;min-height:0;margin:0}
 #gl86Error {color:#ffa5ad}
+
+/* Unplanned workout and the installed release only */
+.gl90-free,.gl90-tabs,.gl90-release{--p:#ff5269;--tint:#ff39521a;--fill:linear-gradient(110deg,#bc2339,#861628);--edge:#ffffff18;--plate:#14151b;--muted:#acaebc;--ink:#fff;--curve:18px;color:#f7f7fb}
+body.theme-female :is(.gl90-free,.gl90-tabs,.gl90-release){--p:#f4b0d1;--tint:#f6aecb18;--fill:linear-gradient(105deg,#ffc6dc,#db92bb);--ink:#321527;--plate:#1d171f;--muted:#c0afc1;--curve:23px}
+#app .gl90-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#ffffff09;border:1px solid var(--edge);margin:0 auto 20px;max-width:560px}
+#app .gl90-free{max-width:560px;margin:0 auto;padding:2px 0 calc(115px + env(safe-area-inset-bottom))}
+#app :is(.gl90-free,.gl90-tabs) button,body .gl90-release button{font:700 14px/1.26 system-ui!important;text-transform:none!important;letter-spacing:0!important;min-height:44px!important;height:auto!important;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;margin:0!important;border-radius:12px!important;background:transparent!important;color:var(--muted)!important;border:1px solid transparent!important;box-shadow:none!important;width:100%;touch-action:manipulation}
+#app .gl90-tabs button[aria-pressed=true]{color:white!important;background:var(--tint)!important;border-color:color-mix(in srgb,var(--p) 42%,transparent)!important}
+#app .gl90-tabs button[aria-pressed=true]:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--p)}
+#app .gl90-free header,.gl90-count,.gl90-count>div,.gl90-clock>div:first-child,.gl90-progress{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .gl90-free h1,#app .gl90-free h2,body .gl90-release h2{color:white!important;margin:0!important;font:800 clamp(23px,6vw,29px)/1.16 system-ui!important;letter-spacing:-.7px!important;text-align:left!important;text-transform:none!important;overflow-wrap:anywhere}
+#app .gl90-free header{margin:0 0 9px}
+#gl90Elapsed{font:700 17px system-ui;font-variant-numeric:tabular-nums;color:var(--p)}
+#app .gl90-info{font:400 14px/1.5 system-ui;color:var(--muted);margin:0 0 18px}
+#app .gl90-panel,#app .gl90-clock,#app .gl90-log,body .gl90-release{background:var(--plate)!important;border:1px solid var(--edge)!important;border-radius:var(--curve)!important;padding:clamp(15px,4.4vw,23px)!important;margin:14px 0!important;box-shadow:0 8px 24px #0001}
+.gl90-tag{font:800 11px/1.4 system-ui;letter-spacing:1.55px;text-transform:uppercase;color:var(--p);margin-bottom:10px}
+#app .gl90-free label,#app .gl90-caption,#app .gl90-count>span,#app .gl90-progress span{display:block;color:#eeedf4!important;font:650 14px/1.45 system-ui!important;margin:0!important;text-transform:none!important;letter-spacing:0!important}
+#app .gl90-free input{display:block;box-sizing:border-box;min-width:0;width:100%;height:50px;margin:7px 0 0!important;font:500 16px system-ui!important;color:white!important;background:#05060988!important;border:1px solid var(--edge)!important;border-radius:12px!important;padding:0 13px!important}
+#app .gl90-free input:focus{border-color:var(--p)!important;outline:none}
+#app .gl90-free input::placeholder{font-size:14px;color:#92939e}
+#app .gl90-count{border-bottom:1px solid var(--edge);padding:17px 0}
+#app .gl90-count button,#app .gl90-times button,#app .gl90-progress button{background:#ffffff06!important;border-color:var(--edge)!important;color:#eeeef5!important;font-variant-numeric:tabular-nums!important}
+#app .gl90-count button{width:44px!important;font-size:23px!important;padding:0!important}
+#app .gl90-count output{min-width:38px;text-align:center;font:800 20px system-ui}
+#app .gl90-caption{margin-top:17px!important}
+.gl90-times,.gl90-pair{display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 20px}
+.gl90-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#app .gl90-times button[aria-pressed=true]{background:var(--tint)!important;border-color:var(--p)!important;color:var(--p)!important}
+#app .gl90-free .gl90-primary,body .gl90-release button{background:var(--fill)!important;color:var(--ink)!important;font-size:16px!important;min-height:54px!important;border-color:var(--edge)!important;border-radius:15px!important}
+#app .gl90-primary span{font-size:21px}
+#app .gl90-free .gl90-link{margin-top:10px!important;color:var(--p)!important}
+#app .gl90-free .gl90-end{border:1px solid var(--edge)!important;color:#e6e5ec!important}
+#app .gl90-error{color:#ffabb7;font-size:14px}.gl90-error:empty{display:none}
+.gl90-score-title,.gl90-metrics{display:flex;align-items:center;justify-content:space-between;font:600 13px system-ui;gap:6px}
+.gl90-score-title span{color:var(--p);text-align:right}
+.gl90-metrics{margin-top:14px;text-align:center;color:var(--muted);font-size:11px}
+.gl90-metrics span{flex:1;background:#ffffff06;padding:9px 2px;border-radius:10px}
+.gl90-metrics b{display:block;color:white;font:750 14px system-ui;margin-bottom:3px}
+.gl90-metrics .met b{color:#83debd}
+.gl90-history{padding:14px 0;border-top:1px solid #ffffff20;font-size:14px}
+.gl90-history small{display:block;margin:6px 0;color:#b9b9c3}
+#app .gl90-panel h1+.gl90-info{margin:15px 0}
+@media(max-height:760px){
+  #app .gl90-free .gl90-tabs{margin-bottom:13px}
+  #app .gl90-info{margin-bottom:12px}
+  #app .gl90-count{padding:10px 0}
+  #app .gl90-caption{margin-top:11px!important}
+  #app .gl90-times{margin:8px 0 13px}
+  #app .gl90-free .gl90-panel{margin:10px 0!important}
+}
+#app .gl90-progress button{width:auto!important;padding:8px 14px!important;min-height:36px!important;color:var(--p)!important}
+#app .gl90-progress{margin:12px 0 9px}
+.gl90-dots,.gl90-track{display:flex;gap:3px;margin:10px 0 18px}
+.gl90-dots i,.gl90-track{height:5px;border-radius:10px;background:#ffffff1a;flex:1}
+.gl90-dots i.done,.gl90-track i{background:var(--p)}.gl90-dots i.now{background:var(--p);opacity:.45}
+.gl90-track{margin-bottom:0;overflow:hidden}.gl90-track i{transition:width .25s}
+#app .gl90-clock{padding:10px 17px 15px!important;background:linear-gradient(115deg,var(--tint),transparent),var(--plate)!important}
+.gl90-clock.ready{--p:#8de1be}.gl90-clock span{font:700 15px system-ui;color:var(--p)}.gl90-clock b{font:800 32px system-ui;font-variant-numeric:tabular-nums}
+.gl90-log details{color:var(--muted);font:500 14px/1.7 system-ui;overflow-wrap:anywhere}
+.gl90-log summary{padding:7px 0;cursor:pointer;color:#eee;font-weight:650}.gl90-log summary b{float:right;color:var(--p)}
+body .gl90-release{position:fixed;inset:0;width:min(410px,90vw);box-sizing:border-box;margin:auto!important;max-height:85dvh;overflow:auto;color:white!important;padding:25px!important;z-index:2147483640}
+body .gl90-release::backdrop{background:#050509cf;backdrop-filter:blur(8px)}
+body .gl90-release ul{margin:18px 0 22px;padding:0 0 0 20px;font:400 15px/1.48 system-ui;color:#dedce7}
+body .gl90-release li+li{margin-top:12px}body .gl90-release li::marker{color:var(--p)}
+@media(max-width:360px){#app .gl90-count{gap:4px}.gl90-times{gap:4px}#app .gl90-times button{padding:8px 2px!important;font-size:13px!important}.gl90-count>div{gap:2px}}
 
 </style>
 <style id="gl76-launch-css">
@@ -5623,7 +5689,7 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
   }
   function compareStates(local,remote){
     var out={localOnly:[],remoteOnly:[],different:[],same:0,duplicateIds:[]};
-    function index(state){var map=new Map();(state.logs||[]).forEach(function(w){var id=w.workoutId||w.id;if(!id)id='legacy:'+digest(stable(w));if(map.has(id))out.duplicateIds.push(String(id));map.set(String(id),w);});return map;}
+    function index(state){var map=new Map();(state.logs||[]).concat(state.freeSessionsV1||[]).forEach(function(w){var id=w.workoutId||w.id;if(!id)id='legacy:'+digest(stable(w));if(map.has(id))out.duplicateIds.push(String(id));map.set(String(id),w);});return map;}
     var a=index(local||{}),b=index(remote||{});
     a.forEach(function(w,id){if(!b.has(id))out.localOnly.push(w);else if(stable(w)!==stable(b.get(id)))out.different.push({local:w,remote:b.get(id)});else out.same++;});
     b.forEach(function(w,id){if(!a.has(id))out.remoteOnly.push(w);});return out;
@@ -5905,7 +5971,7 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     }catch(e){message(String(e.message||e),true);}
   };
   function when(v){return v?new Date(v).toLocaleString('pl-PL'):'Brak potwierdzenia w tej wersji aplikacji';}
-  function workout(w){return String(w.training||'Trening')+' · '+String(w.date||'bez daty')+' · '+String(w.gym||'');}
+  function workout(w){return w.id?.toString().startsWith('free_')?'Trening bez planu · '+w.date+' · Serie '+w.setCount:String(w.training||'Trening')+' · '+String(w.date||'bez daty')+' · '+String(w.gym||'');}
   function paintSync(error){
     var state=api.status(),sameUser=remoteUser===api.user(),r=sameUser?remote:null,c=r?M.compareStates(api.data(),r.state||{}):null;
     var comparison=c?'<section class="card"><h2>Porównanie historii</h2><div class="gl76-metrics"><div><b>'+c.same+'</b><span>Zgodne</span></div><div><b>'+c.localOnly.length+'</b><span>Tylko urządzenie</span></div><div><b>'+c.remoteOnly.length+'</b><span>Tylko chmura</span></div><div><b>'+c.different.length+'</b><span>Różne wersje</span></div></div>'+
@@ -5913,32 +5979,58 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
       (c.different.length?'<details open><summary>Treningi z różnymi zapisami</summary>'+c.different.map(function(pair){return '<p>'+h(workout(pair.local))+'</p><div class="gl76-diff"><pre>'+h(JSON.stringify(pair.local,null,2))+'</pre><pre>'+h(JSON.stringify(pair.remote,null,2))+'</pre></div>';}).join('')+'</details>':'')+
       (c.duplicateIds.length?'<p class="error">Wykryto powtórzone identyfikatory treningów. Wykonaj eksport obu wersji.</p>':'')+
       '<details><summary>Plany, szkic i pozostałe dane</summary>'+[['planStoreV1','Cele i wersje planów'],['ownerPlansV1','Plan bazowy'],['ownerPlansByGymV1','Warianty dla siłowni'],['draft','Rozpoczęty trening'],['cardioSessions','Sesje cardio']].map(function(pair){var k=pair[0];return '<p>'+h(pair[1])+' — '+(M.stable(api.data()[k]||null)===M.stable((r.state||{})[k]||null)?'zgodne':'różne')+'</p>';}).join('')+'</details></section>':'';
-    var label=state.storageError?'Błąd zapisu na urządzeniu':state.conflict?'Konflikt — wymagane porównanie':state.syncing?'Trwa synchronizacja':state.dirty?(state.online?'Zmiany czekają na wysłanie':'Offline — zmiany czekają'):state.online?'Brak zmian w kolejce':'Offline';
-    var content='<section class="card gl76-sync-card"><div class="gl76-status" data-state="'+(state.conflict||state.storageError?'bad':state.dirty?'pending':'ok')+'"><i></i><strong>'+h(label)+'</strong></div><dl><dt>Ostatni zapis na urządzeniu</dt><dd>'+h(when(state.localAt))+'</dd><dt>Ostatni potwierdzony zapis w chmurze</dt><dd>'+h(when(state.confirmedAt))+'</dd><dt>Potwierdzona rewizja</dt><dd>'+h(state.revision||'Brak')+'</dd><dt>Oczekujące dane</dt><dd>'+h(state.dirty?'Najnowszy pełny zapis konta':'Brak')+'</dd></dl>'+(state.storageError?'<p class="error">'+h(state.storageError)+'</p>':'')+(error?'<p class="error">'+h(error)+'</p>':'')+'<div class="gl76-row-actions"><button onclick="gl76SyncNow()">SYNCHRONIZUJ TERAZ</button><button class="secondary" onclick="gl76RefreshComparison()">Porównaj z chmurą</button><button class="secondary" onclick="gl74ExportState()">Eksportuj kopię lokalną</button></div></section>'+comparison;
-    if(state.conflict)content+='<section class="card gl76-review"><h2>Najpierw zachowaj obie wersje</h2><p>Wykonaj eksporty i porównaj treningi przed rozstrzygnięciem. Wybór całej wersji zastępuje drugi zestaw danych.</p><button class="secondary" onclick="gl74ExportRemoteState()">Eksportuj kopię z chmury</button><button class="secondary" onclick="gl74ResolveConflict(\'cloud\')">Wybierz całą wersję z chmury…</button><button class="danger" onclick="gl74ResolveConflict(\'local\')">Wybierz całą wersję lokalną…</button></section>';
-    if(state.conflict)content='<section class="card gl76-review"><h2>Brak treningu w rankingu?</h2><p>Ranking liczy treningi zapisane w chmurze. Możesz dosłać brakujące sesje bez zastępowania planów i pozostałych danych. Różne serie tego samego treningu zatrzymają łączenie.</p><button onclick="gl80MergeHistory()">POŁĄCZ BRAKUJĄCE TRENINGI</button></section>'+content;
-    api.render(shell('Synchronizacja',content));
+    var local=!!state.storageError,blocked=state.conflict||local;
+    var label=local?'Telefon nie zapisał zmian':state.conflict?'Dwie różne wersje':state.syncing?'Trwa synchronizacja':state.dirty?'Zapis na telefonie · czeka na wysłanie':state.confirmed?'Zsynchronizowano':'Brak zmian w kolejce';
+    var hint=local?root.GymLogStorage.saveAdvice(state.storageError):!state.online?'Brak internetu. Po odzyskaniu połączenia aplikacja ponowi wysyłkę.':state.conflict?'Sprawdzimy różnice. Jeśli zapisane serie się różnią, obie wersje zostaną zachowane.':state.dirty?'Po potwierdzeniu przez chmurę trening będzie dostępny dla CRUSH League.':'';
+    var content='<section id="gl89Sync" class="card gl76-sync-card"><div class="gl76-status" role="status" data-state="'+(blocked?'bad':state.dirty?'pending':'ok')+'"><i></i><strong>'+h(label)+'</strong></div>'+
+      (hint?'<p>'+h(hint)+'</p>':'')+(error?'<p class="error">'+h(error)+'</p>':'')+
+      '<p class="small">Ostatni potwierdzony zapis w chmurze · '+h(state.confirmedAt?when(state.confirmedAt):'brak potwierdzenia')+'</p>'+
+      '<button onclick="gl76SyncNow()" '+(!state.online&&!local?'disabled':'')+'>'+(local?'Ponów zapis i synchronizację':state.conflict?'Sprawdź i połącz zgodne zmiany':'Synchronizuj teraz')+'</button>'+
+      '<button class="secondary" onclick="gl74ExportState()">Eksportuj kopię lokalną</button>'+
+      '<details><summary>Szczegóły synchronizacji</summary><dl><dt>Ostatni zapis na urządzeniu</dt><dd>'+h(when(state.localAt))+'</dd><dt>Potwierdzona rewizja</dt><dd>'+h(state.revision||'Brak')+'</dd></dl>'+
+      '<button class="secondary" onclick="gl76RefreshComparison()">Porównaj z chmurą</button></details></section>'+comparison;
+    if(state.conflict)content+='<section class="card gl76-review"><button class="secondary" onclick="gl74ExportRemoteState()">Eksportuj kopię z chmury</button>'+
+      (c&&c.localOnly.length&&!c.different.length&&!c.duplicateIds.length&&!local?'<p>Tylko na telefonie: '+c.localOnly.length+'. Możesz dosłać je bez zmiany planów.</p><button onclick="gl80MergeHistory()">Połącz brakujące treningi</button>':'')+
+      (c&&!local?'<details><summary>Ręczny wybór całego konta</summary><p>Najpierw wyeksportuj obie kopie. Wybór całej wersji zastępuje drugi zestaw danych.</p><button class="secondary" onclick="gl74ResolveConflict(&quot;cloud&quot;)">Wybierz całą wersję z chmury…</button><button class="danger" onclick="gl74ResolveConflict(&quot;local&quot;)">Wybierz całą wersję lokalną…</button></details>':'')+'</section>';
+    api.render(shell('Synchronizacja',content+'<button class="secondary" onclick="gl74RecoveryView()">Szukaj kopii treningów</button>'));
   }
   root.gl76SyncView=function(){
     try{if(el('gl76Exercise0')||el('gl78Name0'))capture();if(changed()&&!confirm('Porzucić niezapisane zmiany w edytorze?'))return;}catch(e){}
     ctx=null;remote=null;remoteUser='';syncRequest++;paintSync();
   };
+  root.gl89SyncChanged=function(){
+    var card=el('gl89Sync');
+    if(!api||!card||remote)return;
+    var user=api.user(),request=syncRequest;
+    setTimeout(function(){
+      if(card!==el('gl89Sync')||request!==syncRequest||user!==api.user()||remote||card.querySelector?.('details[open]'))return;
+      var state=api.status(),status=root.GL_SYNC_STATUS;
+      paintSync(state.online&&!state.conflict&&!state.storageError&&status?.state==='bad'?status.text:'');
+    },120);
+  };
+  if(root.addEventListener){
+    root.addEventListener('online',root.gl89SyncChanged);
+    root.addEventListener('offline',root.gl89SyncChanged);
+  }
   root.gl76RefreshComparison=async function(){
     var user=api.user(),request=++syncRequest;
     if(!api.status().online){paintSync('Brak internetu. Możesz wyeksportować dane lokalne.');return;}
     message('Odczytuję wersję chmurową…');
     try{var row=await api.remote();if(user!==api.user()||request!==syncRequest)return;remote=row;remoteUser=user;paintSync();}
-    catch(e){if(user===api.user()&&request===syncRequest)paintSync(String(e.message||e));}
+    catch(e){if(user===api.user()&&request===syncRequest)paintSync('Nie udało się odczytać chmury. Sprawdź połączenie. Obie wersje pozostają bez zmian.');}
   };
   root.gl76SyncNow=async function(){
     var user=api.user(),request=++syncRequest;
+    message('Sprawdzam zapis na telefonie i połączenie z chmurą…');
     try{
       var ok=await api.sync();if(user!==api.user()||request!==syncRequest)return;
       if(ok){remote=null;remoteUser='';paintSync();return;}
       var status=api.status();
-      paintSync(status.conflict?'Telefon i chmura wymagają porównania. Wybierz „Porównaj z chmurą”, aby zobaczyć różnice.':status.online?'Zapis nadal czeka na potwierdzenie z chmury.':'Brak internetu. Zmiany czekają na urządzeniu.');
+      if(status.storageError||!status.online){paintSync();return;}
+      if(status.conflict){await root.gl76RefreshComparison();return;}
+      paintSync(root.GL_SYNC_STATUS?.state==='bad'?root.GL_SYNC_STATUS.text:'Zapis nadal czeka na potwierdzenie z chmury.');
     }
-    catch(e){if(user===api.user()&&request===syncRequest)paintSync(String(e.message||e));}
+    catch(e){if(user===api.user()&&request===syncRequest)paintSync(root.GymLogStorage.isQuota(e)?root.GymLogStorage.saveAdvice(e):'Nie udało się potwierdzić zapisu. Sprawdź dostęp do konta i połączenie.');}
   };
   root.GymLogWorkspace={adapter:function(){return api;},hasUnsavedChanges:function(){try{if(ctx&&(el('gl76Exercise0')||el('gl78Name0')))capture();return changed();}catch(e){return true;}},install:function(adapter){api=adapter;M=root.GymLogPlanStore;
     window.addEventListener('beforeunload',function(e){try{if(el('gl76Exercise0')||el('gl78Name0'))capture();if(changed()){e.preventDefault();e.returnValue='';}}catch(error){}});
@@ -6194,17 +6286,41 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     return {w:w,r:/^\d+$/.test(slot.reps)?slot.reps:old?String(old.r??old.reps??''):'',s:slot.type==='warmup'?'rozgrzewka':'',n:''};
   }
   function mergeHistory(local,remote){
-    var M=root.GymLogPlanStore,next=M.copy(remote),added={logs:0,cardioSessions:0};
-    ['logs','cardioSessions'].forEach(function(field){
+    var M=root.GymLogPlanStore,next=M.copy(remote),added={logs:0,cardioSessions:0,freeSessionsV1:0};
+    ['logs','cardioSessions','freeSessionsV1'].forEach(function(field){
+      if(field==='freeSessionsV1'&&local[field]==null&&remote[field]==null)return;
       var a=local[field]||[],b=remote[field]||[];if(!Array.isArray(a)||!Array.isArray(b))throw Error('Nieprawidłowy format historii.');
       var map=new Map();
       function id(w){return String(w.workoutId||w.id||'legacy:'+M.digest(M.stable(w)));}
       function index(list){var seen=new Set();list.forEach(function(w){var k=id(w);if(seen.has(k))throw Error('Powtórzony identyfikator treningu. Zachowaj eksport do porównania.');seen.add(k);});}
       index(a);index(b);b.forEach(function(w){map.set(id(w),w);});
-      a.forEach(function(w){var k=id(w);if(map.has(k)){if(M.stable(w)!==M.stable(map.get(k)))throw Error('Ten sam trening ma różne serie. Wymaga porównania; nie nadpisano historii.');}else{map.set(k,M.copy(w));added[field]++;}});
+        a.forEach(function(w){
+          var k=id(w);
+          if(map.has(k)){
+            if(M.stable(w)!==M.stable(map.get(k)))throw Error('Ten sam trening ma różne serie. Wymaga porównania; nie nadpisano historii.');
+          }else{
+            if(field==='logs'&&next.draft&&id(next.draft)===k&&next.draft.finishedAt){
+              if(!sameFinished(w,next.draft))throw Error('Szkic w chmurze ma inne dane. Zachowano obie wersje do porównania.');
+              next.draft=null;
+            }
+            map.set(k,M.copy(w));added[field]++;
+          }
+        });
       next[field]=Array.from(map.values());
     });
     return {state:next,added:added};
+  }
+  function sameFinished(done,draft){
+    if(!done||!draft||!done.workoutId||done.workoutId!==draft.workoutId||done.testMode||draft.testMode||
+       !Number.isFinite(Date.parse(done.finishedAt))||draft.finishedAt!==done.finishedAt||
+       !Array.isArray(done.exercises)||!done.exercises.length||!Array.isArray(draft.exercises)||draft.exercises.length!==done.exercises.length)return false;
+    var M=root.GymLogPlanStore,v=M.copy(done);
+    for(var i=0;i<v.exercises.length;i++){
+      var ex=v.exercises[i],old=draft.exercises[i];
+      if(!ex||!old||!Array.isArray(ex.sets)||!Array.isArray(old.sets))return false;
+      for(var field of ['reportLast','muscleGroupsSnapshot'])if(!Object.hasOwn(old,field))delete ex[field];
+    }
+    return M.stable(v)===M.stable(draft);
   }
   function matchesFinishedDraft(local,remote){
     var M=root.GymLogPlanStore,draft=remote.draft;
@@ -6214,7 +6330,8 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     var matches=local.logs.filter(sameId),previous=remote.logs.filter(sameId);
     if(matches.length!==1||previous.length>1)return false;
     var done=matches[0],finish=Date.parse(done.finishedAt),start=Date.parse(draft.createdAt);
-    if(!Number.isFinite(finish)||!Number.isFinite(start)||finish<start||draft.finishedAt||done.testMode)return false;
+    if(!Number.isFinite(finish)||!Number.isFinite(start)||finish<start||done.testMode)return false;
+    if(draft.finishedAt&&!sameFinished(done,draft))return false;
     if(draft.lastActivityAt&&!(Date.parse(draft.lastActivityAt)<=Date.parse(done.lastActivityAt)&&Date.parse(done.lastActivityAt)<=finish))return false;
     if(previous.length&&!equal(previous[0],done))return false;
     if(!equal(local.logs.filter(w=>!sameId(w)),remote.logs.filter(w=>!sameId(w))))return false;
@@ -6261,7 +6378,7 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     return true;
   }
   function appendOnlyState(local,remote){
-    var M=root.GymLogPlanStore,ignored=['logs','cardioSessions','lastMeta','lastByExercise','lastSetsByExercise','lastByExerciseByGym','lastSetsByExerciseByGym'];
+    var M=root.GymLogPlanStore,ignored=['logs','cardioSessions','freeSessionsV1','lastMeta','lastByExercise','lastSetsByExercise','lastByExerciseByGym','lastSetsByExerciseByGym'];
     if(local.planStoreV1&&remote.planStoreV1){
       var a=M.isolateMachines(local.planStoreV1,root.GymLogClientGyms.machine),b=M.isolateMachines(remote.planStoreV1,root.GymLogClientGyms.machine);
       if(M.stable(a)===M.stable(b)&&M.stable(M.legacy(local))===M.stable(M.project(local.planStoreV1))&&M.stable(M.legacy(remote))===M.stable(M.project(remote.planStoreV1)))ignored=ignored.concat(['planStoreV1','ownerPlansV1','ownerPlansByGymV1','planOverrides','planOverridesByGym','glSharedOwnerModesV1','glSharedOwnerTargetsV1']);
@@ -6283,7 +6400,7 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
   }
   root.GymLogTraining={escape:h,differences:differences,diffHTML:diffHTML,createRest:createRest,nextTarget:nextTarget,weekly:weekly,previous:previous,completedWork:completedWork,priorSet:priorSet,goalSuggestion:goalSuggestion,mergeHistory:mergeHistory,appendOnlyState:appendOnlyState,
     activeMillis:activeMillis,statuses:statuses,suggestedStatus:suggestedStatus,
-    markRest:markRest,timeParts:timeParts,estimate:estimate,record:record,progression:progression};
+    sameFinished:sameFinished,markRest:markRest,timeParts:timeParts,estimate:estimate,record:record,progression:progression};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -6313,7 +6430,7 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     amount=Number(String(amount).replace(',','.'));if(!Number.isFinite(amount)||amount<.1||amount>100||Math.abs(Math.round(amount*1000)-amount*1000)>1e-7)throw Error('Skok ciężaru musi wynosić 0,1–100 kg (do trzech miejsc po przecinku).');
     var n=Math.round(((Number(raw)||0)+Number(direction)*amount)*1000)/1000;if(!bodyweight)n=Math.max(0,n);if(Math.abs(n)>800)throw Error('Sprawdź ciężar — przekroczono 800 kg.');return String(n);
   }
-  root.GymLogReliability={profileVersion:profileVersion,entries:entries,undo:undo,step:step,changeWeight:changeWeight,version:'BETA 0.79.9',notes:["Czas aktywności, przerw i pauz oraz przewidywany koniec treningu.","Sugestie progresji na podstawie powtórzeń i RIR.","Rekordy ciężaru i powtórzeń z uwzględnieniem siłowni.","Pauza zatrzymuje czas treningu i odliczanie przerwy.","Status serii podpowiada ostatnią ocenę tego ćwiczenia.","Automatyczna synchronizacja ukończonego treningu ze zgodnym szkicem w chmurze.","Poprawiony zapis kopii przy konflikcie synchronizacji.","Przerwa od pierwszej serii i komunikat o jej zakończeniu.","Połączenie siłowni właściciela w Total-Zdrofit.","Edycja historii seriami i zakresy dla nowych siłowni.","Lista ćwiczeń i odkładanie na później w aktualnym treningu.","Podsumowanie serii przed zakończeniem treningu.","Odświeżona mapa obciążenia mięśni.","Poprzedni wynik serii, status historii i nowy wpis snu."]};
+  root.GymLogReliability={profileVersion:profileVersion,entries:entries,undo:undo,step:step,changeWeight:changeWeight,version:'BETA 0.79.10',notes:["Trening bez planu z licznikiem serii i czterema długościami przerwy. Za 30 min, 3 różne ćwiczenia i 9 serii otrzymasz 5 pkt. W historii zostanie tylko podsumowanie.","Timer w treningu z planem rusza po potwierdzeniu zapisu serii.","Prostsza synchronizacja i wyszukiwanie kopii treningów w ustawieniach.","Po aktualizacji zobaczysz tylko zmiany w tej wersji."]};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -6325,12 +6442,12 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
   function quota(e){return !!e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota.*exceed|exceed.*quota/i.test(String(e.message||e)));}
   function message(e){return quota(e)?MESSAGE:String(e&&e.message||e);}
   function idbVault(factory,conflicts){
-    var table=conflicts?'conflicts':'plans';
+    var table=conflicts==='workouts'?'workouts':conflicts?'conflicts':'plans';
     var opening=null;
     function open(){
       if(opening)return opening;
       opening=new Promise(function(resolve,reject){
-        var request,abandoned=false;try{request=factory.open(conflicts?'GymLogSyncBackups':'GymLogLocalBackups',1);}catch(e){reject(e);return;}
+        var request,abandoned=false;try{request=factory.open(table==='workouts'?'GymLogWorkoutBackups':conflicts?'GymLogSyncBackups':'GymLogLocalBackups',1);}catch(e){reject(e);return;}
         request.onupgradeneeded=function(){var db=request.result;if(!db.objectStoreNames.contains(table)){var s=db.createObjectStore(table,{keyPath:'id'});s.createIndex('user','user');}};
         request.onerror=function(){opening=null;reject(request.error||Error('Nie udało się otworzyć magazynu kopii.'));};
         request.onblocked=function(){abandoned=true;opening=null;reject(Error('Inna karta blokuje magazyn kopii. Zamknij pozostałe karty GymLog i ponów zapis.'));};
@@ -6348,6 +6465,36 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     function digest(v){return root.GymLogPlanStore.digest(v);}
     async function verified(record,vault){vault=vault||a.vault;await vault.put(record);var found=await vault.get(record.id);if(!found||found.user!==record.user||found.raw!==record.raw)throw Error('Nie potwierdzono kopii planu. Dotychczasowe dane zachowano.');}
     return {
+      migrate:async function(user,active){
+        if(!user||!a.workouts)return;
+        for(var kind of ['STATE_SNAPSHOT','SYNC_CONFLICT']){
+          if(!active())return;
+          var k='GYMLOG_CRUSH_'+kind+'_'+user,raw=a.storage.getItem(k);
+          if(!raw)continue;
+          var v=JSON.parse(raw);
+          if(!v||!Array.isArray((kind==='SYNC_CONFLICT'?v.state||{}:v).logs))continue;
+          await verified({id:'legacy:'+kind+':'+user+':'+digest(raw),user:user,kind:kind,at:new Date(a.now()).toISOString(),raw:raw},a.workouts);
+          if(active()&&a.storage.getItem(k)===raw)a.storage.removeItem(k);
+        }
+      },
+      snapshot:async function(user,kind,raw){
+        if(!user||!a.workouts||!raw)return;
+        await verified({id:kind+':'+user,user:user,kind:kind,at:new Date(a.now()).toISOString(),raw:raw},a.workouts);
+      },
+      copies:async function(user){
+        if(!user)throw Error('Brak konta.');
+        var records=[],incomplete=false;
+        for(var db of [a.workouts,a.conflictVault]){
+          if(db)try{for(var r of await db.list(user))if(r.user===user)records.push(r);}
+          catch(e){incomplete=true;}
+        }
+        for(var type of ['STATE_SNAPSHOT','SYNC_CONFLICT','RECOVERY','FINISH_JOURNAL','ENTRY_V1']){
+          try{var raw=a.storage.getItem('GYMLOG_CRUSH_'+type+'_'+user+(type==='FINISH_JOURNAL'?'_V1':''));
+            if(raw)records.push({kind:type,raw:raw,user:user});
+          }catch(e){incomplete=true;}
+        }
+        return {records:records,incomplete:incomplete};
+      },
       saveConflict:async function(user,snapshot){
         if(!user||!snapshot.state||!snapshot.remote)throw Error('Brak danych do zapisania obu kopii.');
         var raw=JSON.stringify(snapshot);
@@ -6392,8 +6539,44 @@ body #app .gl85-overview .gl85-ex-row {display:flex;align-items:center;justify-c
     };
   }
   var service=null;
-  function current(){if(!service)service=create({storage:root.localStorage,vault:root.indexedDB?idbVault(root.indexedDB):null,conflictVault:root.indexedDB?idbVault(root.indexedDB,true):null,now:Date.now});return service;}
+  function current(){if(!service)service=create({storage:root.localStorage,vault:root.indexedDB?idbVault(root.indexedDB):null,conflictVault:root.indexedDB?idbVault(root.indexedDB,true):null,workouts:root.indexedDB?idbVault(root.indexedDB,'workouts'):null,now:Date.now});return service;}
   root.GymLogStorage={create:create,idbVault:idbVault,message:message,isQuota:quota,saveConflict:function(user,snapshot){return current().saveConflict(user,snapshot);},saveCoach:function(user,snapshot){return current().saveCoach(user,snapshot);},listCoach:function(user){return current().listCoach(user);}};
+  root.GymLogStorage.backups=current;
+  root.GymLogStorage.findWorkouts=function(bundle,state){
+    var versions=[],inputs=[],seen=new Set(),incomplete=bundle.incomplete;
+    function add(w,source,baseline){
+      if(!w||!Array.isArray(w.exercises)||w.testMode)return;
+      var id=w.workoutId||w.id||w.createdAt;
+      var key=root.GymLogPlanStore.stable([id,w.date,w.training,w.gym,w.exercises.map(function(e){return [e.name,e.sets,e.notes];})]);
+      if(seen.has(key))return;
+      seen.add(key);
+      if(!baseline)versions.push({source:source,workout:w,count:w.exercises.reduce(function(n,e){return n+(e.sets||[]).filter(function(s){return s&&!s.skipped;}).length;},0)});
+    }
+    (state.logs||[]).forEach(function(w){add(w,'',true);});
+    add(state.draft,'Otwarty szkic');
+    function scan(v,label){
+      if(!v)return;
+      add(v.draft,label);add(v.workout,label);
+      (v.logs||[]).forEach(function(w){add(w,label);});
+    }
+    bundle.records.forEach(function(r){
+      try{
+        var v=JSON.parse(r.raw);
+        if(r.kind==='ENTRY_V1'){
+          Object.keys(v).forEach(function(k){
+            var [workout,gym,plan,index,name,slot]=JSON.parse(k),row=v[k];
+            if(workout===row.workout&&row.fields&&(row.fields.w||row.fields.r||row.fields.n))inputs.push({workout:workout,gym:gym,plan:plan,index:index,name:name,slot:slot,at:row.at,fields:row.fields});
+          });
+        }else if(Array.isArray(v))v.forEach(function(x){scan(x,'Zapis końcowy');});
+        else{scan(v,'Kopia na telefonie');scan(v.state,'Kopia przed synchronizacją');scan(v.remote?.state,'Kopia z chmury');}
+      }catch(e){incomplete=true;}
+    });
+    versions.sort(function(a,b){return String(b.workout.date).localeCompare(String(a.workout.date))||b.count-a.count;});
+    return {versions:versions,inputs:inputs,incomplete:incomplete};
+  };
+  root.GymLogStorage.saveAdvice=function(e){
+    return (quota(e)?'Brakuje miejsca w pamięci aplikacji.':'Telefon nie potwierdził zapisu.')+' Nie usuwaj aplikacji. W ustawieniach otwórz Synchronizację i zapisz kopię.';
+  };
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -7072,7 +7255,7 @@ html body.gl75-theme-neutral #app .lux-current-card{background:linear-gradient(1
        var w=getWorkout(),auto=!!(w&&w.autoFinishedByInactivity),before=(getData().logs||[]).length;
        var result=baseFinish.apply(this,arguments);
        var after=(getData().logs||[]).length;
-       if(w&&!auto&&after>before)notify('✓ TRENING UKOŃCZONY','finish',1800);
+       if(w&&!auto&&after>before&&!getData().storageError)notify('✓ TRENING UKOŃCZONY','finish',1800);
        return result;
      };
      if(api.setFinishAlias)api.setFinishAlias(root.finishWorkout);
@@ -7477,7 +7660,7 @@ function page(loading,error){var choices=months();if(!month||!choices.includes(m
     '<label for="gl758Month">Miesiąc</label><select id="gl758Month" onchange="GymLogLeague.month(this.value)">'+select+'</select>'+
     '<div class="gl758-help">Pierwszy sezon: 1 października 2026. Wszyscy właściciele kont biorą udział, także osoby nieaktywne.</div>'+
     (error?'<div class="card gl758-error">'+esc(error)+'</div>':(loading?'<div class="card">Wczytywanie wyników…</div>':(rows.length?cards():noResults())))+
-    '<div class="gl758-legend">Punktacja od 1.10.2026: trening siłowy +5 pkt, dodatkowo +2 pkt za każde ćwiczenie z nowym rekordem na tej samej siłowni (maks. +6 pkt na trening). Cardio od 15 minut: 3 pkt i +1 pkt za każde kolejne pełne 5 minut (30 min = 6 pkt, 60 min = 12 pkt). Brak miesięcznego limitu cardio. Regres nie odejmuje punktów, a synchronizacja nie nalicza sesji drugi raz.</div>'+
+    '<div class="gl758-legend">Punktacja od 1.10.2026: trening bez planu daje 5 pkt za minimum 30 minut, 3 różne ćwiczenia i 9 wykonanych serii, bez bonusów. Trening z planem +5 pkt, dodatkowo +2 pkt za każde ćwiczenie z nowym rekordem na tej samej siłowni (maks. +6 pkt na trening). Cardio od 15 minut: 3 pkt i +1 pkt za każde kolejne pełne 5 minut (30 min = 6 pkt, 60 min = 12 pkt). Brak miesięcznego limitu cardio. Regres nie odejmuje punktów, a synchronizacja nie nalicza sesji drugi raz.</div>'+
     '<button type="button" class="secondary" onclick="GymLogLeague.refresh()">↻ Odśwież ranking</button>'+nav()+'</div>');
 }
 function fetchRows(target){var path='/rest/v1/crush_league_monthly?select=month_start,user_id,display_name,score,progress_points,regularity_points,completion_points,strength_sessions,cardio_sessions,all_time_sessions,weight_kg,finalized,final_rank&month_start=eq.'+target+'-01&order=score.desc,display_name.asc';return api.request(path,{method:'GET'});}
@@ -7572,7 +7755,8 @@ function settingsPage(){
 function scrollSettings(){settingsPage();}
 function activityMenu(){
  stopRefresh();
- var html='<main class="gl759-activity-page"><div class="gl758-kicker">NOWA AKTYWNOŚĆ</div><h1>Co dziś trenujesz?</h1><p class="small">Wybierz rodzaj sesji, którą chcesz zapisać.</p>'+
+ if(window.glFree?.active())return window.glFree.open();
+ var html='<main class="gl759-activity-page"><div class="gl758-kicker">NOWA AKTYWNOŚĆ</div><h1>Co dziś trenujesz?</h1><p class="small">Wybierz rodzaj treningu.</p>'+
  '<button type="button" class="gl759-activity-option" onclick="glWorkoutSetupView()"><span class="gl759-option-glyph">'+leagueIcon()+'</span><span><b>Trening siłowy</b><small>Serie, ciężary, powtórzenia i timer</small></span><span>›</span></button>'+
  '<button type="button" class="gl759-activity-option" onclick="GymLogLeague.cardioOpen()"><span class="gl759-option-glyph gl759-cardio-glyph">'+cardioIcon()+'</span><span><b>Sesja cardio</b><small>Bieżnia, rowerek, schody i inne</small></span><span>›</span></button>'+
  '<button type="button" class="secondary" onclick="GymLogLeague.cardioHistory()">Historia cardio →</button></main>'+api.nav('workout');
@@ -7580,6 +7764,17 @@ function activityMenu(){
 }
 function cardioIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="m6 17 5-9 3 9h4m-7-9h-2M11 8l2-3"/></svg>';}
 function settingsIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.8h3l.6 2.1a7.8 7.8 0 0 1 1.6.8l2-.9 2.1 2.1-.9 2a8 8 0 0 1 .8 1.6l2.1.6v3l-2.1.6a8 8 0 0 1-.8 1.6l.9 2-2.1 2.1-2-.9a8 8 0 0 1-1.6.8l-.6 2.1h-3l-.6-2.1a8 8 0 0 1-1.6-.8l-2 .9-2.1-2.1.9-2a8 8 0 0 1-.8-1.6L2.2 13v-3l2.1-.6a8 8 0 0 1 .8-1.6l-.9-2 2.1-2.1 2 .9a8 8 0 0 1 1.6-.8z"/><circle cx="12" cy="11.5" r="3"/></svg>';}
+function inlineFreeHistory(){
+  var rows=api.getData()?.freeSessionsV1;
+  if(!Array.isArray(rows)||!rows.length)return '';
+  return '<section class="gl759-inline-cardio"><div class="gl759-history-subhead"><h2>Trening bez planu</h2><span>'+rows.length+'</span></div>'+
+    rows.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).map(function(s){
+      var sec=Number(s.durationSeconds),eligible=root.glFree?.qualifies(s);
+      return '<article class="gl90-history" data-gl-free="'+esc(s.id)+'"><b>'+esc(s.date)+' · '+Math.floor(sec/60)+' min '+sec%60+' s</b>'+
+        '<small>Różne ćwiczenia '+Number(s.exerciseCount)+' · Serie '+Number(s.setCount)+'</small>'+
+        (eligible?'Spełniono warunki 5 pkt':'0 pkt · minimum 30 min, 3 ćwiczenia i 9 serii')+'</article>';
+    }).join('')+'</section>';
+}
 function inlineCardioHistory(){
  var d=api.getData(),ss=(Array.isArray(d&&d.cardioSessions)?d.cardioSessions:[]);
  if(!ss.length)return '';
@@ -7596,12 +7791,12 @@ function cloudStatus(local, records){
 function showSessionStatus(app){
   var user=api.historyAccount();
   if(!user)return;
-  var data=api.getData(),cards=Array.from(app.querySelectorAll('[data-gl-log],[data-gl-cardio]'));
+  var data=api.getData(),cards=Array.from(app.querySelectorAll('[data-gl-log],[data-gl-cardio],[data-gl-free]'));
   if(!cards.length)return;
   var snapshot=api.readHistoryCloud(user).catch(function(){return null;});
   cards.forEach(function(card){
-    var cardio=card.hasAttribute('data-gl-cardio'), field=cardio?'cardioSessions':'logs';
-    var session=cardio?(data[field]||[]).find(function(w){return String(w.id)===card.dataset.glCardio;}):(data.logs||[])[Number(card.dataset.glLog)];
+    var cardio=card.hasAttribute('data-gl-cardio'),free=card.hasAttribute('data-gl-free'),field=free?'freeSessionsV1':cardio?'cardioSessions':'logs';
+    var session=cardio||free?(data[field]||[]).find(function(w){return String(w.id)===(free?card.dataset.glFree:card.dataset.glCardio);}):(data.logs||[])[Number(card.dataset.glLog)];
     if(!session)return;
     var panel=document.createElement('details'),title=document.createElement('summary'),points=document.createElement('p'),action=document.createElement('button');
     panel.className='gl84-session-status';title.textContent='Zapisany na telefonie · sprawdzam chmurę…';
@@ -7683,7 +7878,7 @@ function install(host){api=host;
     var app=document.getElementById('app');if(!app)return res;
     var list=app.querySelector('.lux-history-list');
     if(list&&!document.getElementById('gl759HistoryCardio')){
-      var holder=document.createElement('div');holder.id='gl759HistoryCardio';holder.innerHTML=inlineCardioHistory();
+      var holder=document.createElement('div');holder.id='gl759HistoryCardio';holder.innerHTML=inlineFreeHistory()+inlineCardioHistory();
       if(holder.firstElementChild)list.insertAdjacentElement('afterend',holder);
     }
     if(list)showSessionStatus(app);
@@ -7811,7 +8006,9 @@ function safeSave(){
   try{
     if(window.gl76PrepareState)window.gl76PrepareState();
     delete data.storageError;
-    localStorage.setItem(STORE, JSON.stringify(data));
+    var raw=JSON.stringify(data);
+    localStorage.setItem(STORE,raw);
+    if(localStorage.getItem(STORE)!==raw)throw Error('Nie potwierdzono zapisu na urządzeniu.');
   }catch(e){data.storageError=String(e);glSetSync('bad','Nie udało się zapisać na urządzeniu');return false;}
   if(window.gl76LocalSaved)window.gl76LocalSaved();
   try{if(window.glScheduleCloudSave)window.glScheduleCloudSave();}catch(e){}
@@ -9135,14 +9332,21 @@ window.saveSet = function(){
   if(!w && !r && !s && !n){alert("Wpisz serię.");return;}
 
   var line = makeSetLine(e,w,r,s,n);
+  var oldClock=current.restClockV1,oldIndex=current.index,oldDraft=data.draft;
   e.sets.push({line:line,w:w,r:r,s:s,n:n,createdAt:new Date().toISOString()});
   GymLogTraining.markRest(current,Date.now(),getRestForSet(e,w));
 
   current.index = idx;
   data.draft = current;
-  safeSave();
+  if(!safeSave()){
+    e.sets.pop();
+    if(oldClock===undefined)delete current.restClockV1;else current.restClockV1=oldClock;
+    if(oldIndex===undefined)delete current.index;else current.index=oldIndex;
+    data.draft=oldDraft;
+    throw Error('Nie zapisano serii. '+GymLogStorage.saveAdvice(data.storageError)+' Sprawdź pola i ponów zapis serii.');
+  }
 
-  exercise();
+  exercise({justSaved:current});
   startRest(getRestForSet(e,w));
 };
 
@@ -9491,6 +9695,7 @@ window.applyExerciseSubstitution = function(){
   var groupsText = document.getElementById("subGroups").value.trim();
   var type = document.getElementById("subType").value;
   var clearSets = document.getElementById("subClearSets").value === "TAK";
+  var beforeSwap=JSON.parse(JSON.stringify(e));
 
   if(!newName){ alert("Wpisz nazwę zamiennika."); return; }
 
@@ -9528,7 +9733,7 @@ window.applyExerciseSubstitution = function(){
 
   current.index = idx;
   data.draft = current;
-  safeSave();
+  if(!safeSave()){current.exercises[idx]=beforeSwap;alert('Nie zapisano zamiany. '+GymLogStorage.saveAdvice(data.storageError));return;}
   exercise();
 };
 
@@ -10183,14 +10388,15 @@ window.finishWorkout = function(){
     else e.reportLast = getLastTextForGymExerciseV31(current.gym, e.name) || e.last || "brak";
   });
 
-  current.finishedAt = (current.autoFinishedByInactivity && current.finishedAt ? current.finishedAt : new Date().toISOString());
+  current.finishedAt = current.finishedAt || new Date().toISOString();
   var txt = makeReport(current);
   var summary = volumeSummaryText(current);
 
   if(!current.testMode){
     data.logs.unshift(current);
     data.draft = null;
-    recomputeLastByExercise();
+    recomputeLastByExercise(false);
+    if(!safeSave())return false;
   }else{
     data.draft = null;
     safeSave();
@@ -10313,7 +10519,7 @@ window.makeReport = makeReport;
 
 
 /* ===== PWA migration layer ===== */
-VERSION="BETA 0.79.9";
+VERSION="BETA 0.79.10";
 
 /* Scriptable patches are not executed in the PWA. */
 runInstalledAppUpdates = function(){};
@@ -10886,6 +11092,7 @@ var __finishWorkoutCloudBaseV403 = window.finishWorkout;
 window.finishWorkout = function(){
   var before=(data.logs||[]).length;
   var result=__finishWorkoutCloudBaseV403.apply(this,arguments);
+  if(data.storageError)return result;
   var after=(data.logs||[]).length;
 
   if(after>before){
@@ -11573,6 +11780,7 @@ window.muscleCardForWorkout = function(log){ return window.muscleVisualHtml(log)
     var snap=null;
     try{if(current)snap=JSON.parse(JSON.stringify(current));}catch(e){snap=current;}
     var result=baseFinishV502.apply(this,arguments);
+    if(data.storageError)return result;
 
     if(snap){
       try{
@@ -11646,14 +11854,17 @@ function glNormalizeState(d){
   if(!("draft" in d))d.draft=null;
   return d;
 }
-function glMeaningful(d){return !!(d&&((d.logs&&d.logs.length)||(d.cardioSessions&&d.cardioSessions.length)||Object.keys(d.planOverrides||{}).length||d.draft));}
+function glMeaningful(d){return !!(d&&((d.logs&&d.logs.length)||(d.cardioSessions&&d.cardioSessions.length)||(d.freeSessionsV1&&d.freeSessionsV1.length)||Object.keys(d.planOverrides||{}).length||d.draft));}
 function glLogsCount(d){return d&&Array.isArray(d.logs)?d.logs.length:0;}
 function glUserStore(uid){return "GYMLOG_CRUSH_USER_"+uid+"_V1";}
 function glDirtyKey(uid){return "GYMLOG_CRUSH_CLOUD_DIRTY_"+uid+"_V1";}
 function glRevisionKey(uid){return "GYMLOG_CRUSH_CLOUD_REV_"+uid+"_V1";}
 function glGetJSON(key){try{var x=localStorage.getItem(key);return x?JSON.parse(x):null;}catch(e){return null;}}
 function glSetJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
-function glSetSync(state,text){window.GL_SYNC_STATUS={state:state,text:text};}
+function glSetSync(state,text){
+  window.GL_SYNC_STATUS={state:state,text:text};
+  if(window.gl89SyncChanged)window.gl89SyncChanged();
+}
 function glSession(){
   var s=glGetJSON(GL_SESSION_KEY);
   if(!s){
@@ -11670,6 +11881,7 @@ function glSaveSession(s){
 function glSavedProfile(){return glGetJSON(GL_PROFILE_KEY);}
 function glSaveProfile(p){glSetJSON(GL_PROFILE_KEY,p);}
 function glClearAuth(){
+  if(window.glFree)window.glFree.clear();
   try{
     localStorage.removeItem(GL_SESSION_KEY);
     localStorage.removeItem(GL_SESSION_BACKUP_KEY);
@@ -11789,7 +12001,7 @@ var GL74_SYNC_CONFLICT=null;
 function gl74ConflictBackupKey(uid){return "GYMLOG_CRUSH_SYNC_CONFLICT_"+uid;}
 function gl74MakeConflict(uid,reason,remote){
   GL74_SYNC_CONFLICT={uid:uid,reason:reason,remote:remote||null,detectedAt:new Date().toISOString()};
-  try{localStorage.setItem(gl74ConflictBackupKey(uid),JSON.stringify({detectedAt:GL74_SYNC_CONFLICT.detectedAt,state:glSanitizeState(),remoteRevision:remote&&remote.sync_revision}));}catch(e){}
+  // Both versions are backed up and read back immediately before any resolution.
   try{localStorage.setItem(glDirtyKey(uid),"1");}catch(e){}
   glSetSync("bad","Konflikt zmian — wymagane rozstrzygnięcie");
 }
@@ -11818,7 +12030,7 @@ async function gl74PushCloudStateOnce(uid){
   var rev=0;
   try{
     var s=await glEnsureSession();
-    if(!s||!s.user||s.user.id!==uid||!gl74SameSyncUser(uid)||GL_CLOUD_APPLYING||!navigator.onLine)return false;
+    if(!s||!s.user||s.user.id!==uid||!gl74SameSyncUser(uid)||GL_CLOUD_APPLYING||!navigator.onLine||data.storageError)return false;
     if(GL74_SYNC_CONFLICT&&GL74_SYNC_CONFLICT.uid===uid){
       glSetSync("bad","Konflikt — otwórz rozstrzygnięcie");return false;
     }
@@ -11868,7 +12080,8 @@ async function gl74PushCloudStateOnce(uid){
       if(!gl74SameSyncUser(uid))return false;
       gl74MakeConflict(uid,"Konflikt podczas pierwszego zapisu",existing);
     }else{
-      glSetSync("bad","Błąd połączenia — dane lokalne zachowane");
+      var status=Number(e.status||0);
+      glSetSync("bad",status===401||status===403?"Chmura nie potwierdziła dostępu do konta. Sprawdź logowanie.":status>=500?"Serwer chwilowo nie przyjmuje zapisów. Spróbuj ponownie później.":GymLogStorage.isQuota(e)?"Brakuje miejsca na potwierdzenie synchronizacji. Zapisz kopię lokalną.":"Brak potwierdzenia z chmury. Sprawdź połączenie i spróbuj ponownie.");
     }
     console.log("Supabase sync:",e);return false;
   }finally{GL74_SYNCING=false;}
@@ -11922,7 +12135,10 @@ window.glScheduleCloudSave=function(){
   try{localStorage.setItem(glDirtyKey(s.user.id),"1");}catch(e){}
   glSetSync(navigator.onLine?"pending":"bad",navigator.onLine?"Oczekuje…":"Offline — zapis lokalny");
   if(GL_CLOUD_TIMER)clearTimeout(GL_CLOUD_TIMER);
-  GL_CLOUD_TIMER=setTimeout(function(){glPushCloudState();},900);
+  var uid=s.user.id;
+  GL_CLOUD_TIMER=setTimeout(function(){
+    if(gl74SameSyncUser(uid)&&localStorage.getItem(glDirtyKey(uid))!=="0"&&!data.storageError)glPushCloudState();
+  },900);
 };
 window.glForceCloudSync=async function(){
   var ok=await glPushCloudState();
@@ -11999,6 +12215,38 @@ function glScheduleAuthRetry(delay){
     if(glSession())window.glAuthBootstrap();
   },Math.max(1500,Number(delay||3500)));
 }
+function gl89ReceiveCloud(uid,remote){
+  if(!gl74SameSyncUser(uid)||current||data.storageError||localStorage.getItem(glDirtyKey(uid))==='1')return false;
+  var next=glNormalizeState(remote.state),M=window.GymLogPlanStore;
+  function missingSeries(w){
+    if(!w.workoutId)return false;
+    var match=next.logs.find(function(l){return l.workoutId===w.workoutId;});
+    return !match||(w.exercises||[]).some(function(e,i){
+      return (e.sets||[]).length>(match.exercises?.[i]?.sets||[]).length;
+    });
+  }
+  if((data.draft&&M.stable(data.draft)!==M.stable(next.draft))||
+     (data.logs||[]).some(missingSeries)||
+     (data.freeSessionsV1||[]).some(function(w){return !(next.freeSessionsV1||[]).some(function(x){return x.id===w.id&&M.stable(x)===M.stable(w);});})){
+    gl74MakeConflict(uid,'Na telefonie jest inny szkic lub dodatkowy trening.',remote);
+    return false;
+  }
+  GL_CLOUD_APPLYING=true;
+  try{
+    var raw=JSON.stringify(next);
+    localStorage.setItem(STORE,raw);
+    if(localStorage.getItem(STORE)!==raw)throw Error('Nie potwierdzono lokalnego zapisu.');
+    data=next;
+    localStorage.setItem(glRevisionKey(uid),String(remote.sync_revision||0));
+    localStorage.setItem(glDirtyKey(uid),'0');
+    glSetSync('ok','Zsynchronizowano');
+    return true;
+  }catch(e){
+    gl74MakeConflict(uid,'Telefon nie potwierdził zapisu pobranych danych.',remote);
+    glSetSync('bad',GymLogStorage.saveAdvice(e));
+    return false;
+  }finally{GL_CLOUD_APPLYING=false;}
+}
 async function glAfterAuthenticated(s,fromLogin){
   if(!s||!s.user||!s.user.id){glRenderLogin();return;}
   var uid=s.user.id;
@@ -12027,22 +12275,14 @@ async function glAfterAuthenticated(s,fromLogin){
         if(!GL_CLOUD_APPLYING)await glPushCloudState();
         return;
       }
-      if(current || (data&&data.draft) || document.getElementById('tr'))return;
+      if(current || (data&&(data.draft||data.storageError)) || document.getElementById('tr'))return;
       var remote=await glFetchRemoteState(uid);
       var localRevision=Number(localStorage.getItem(glRevisionKey(uid))||0);
       var remoteRevision=Number(remote&&remote.sync_revision||0);
       if(guardEpoch!==GL74_LOCAL_MUTATION || current || (data&&data.draft) || document.getElementById('tr') ||
          localStorage.getItem(glDirtyKey(uid))==='1')return;
       if(glMeaningful(remote&&remote.state) && (remoteRevision>localRevision || (!glMeaningful(data)&&remoteRevision>=localRevision))){
-        GL_CLOUD_APPLYING=true;
-        try{
-          data=glNormalizeState(remote.state);
-          localStorage.setItem(STORE,JSON.stringify(data));
-          localStorage.setItem(glRevisionKey(uid),String(remoteRevision));
-          localStorage.setItem(glDirtyKey(uid),'0');
-        }finally{GL_CLOUD_APPLYING=false;}
-        glSetSync('ok','Zsynchronizowano');
-        home();
+        if(gl89ReceiveCloud(uid,remote))home();
       }else{
         glSetSync('ok','Sprawdzono stan chmury');
       }
@@ -12105,6 +12345,7 @@ async function glAfterAuthenticated(s,fromLogin){
 
     STORE=glUserStore(uid);
     data=glNormalizeState(safeLoad());
+    if(window.gl89PrepareStorage)window.gl89PrepareStorage();
 
     // If we have a cached profile, the app can open instantly from local data
     // while Safari finishes waking its network stack.
@@ -12162,16 +12403,8 @@ async function glAfterAuthenticated(s,fromLogin){
         if(localStorage.getItem(glDirtyKey(uid))==='1')glPushCloudState();
         return;
       }
-      GL_CLOUD_APPLYING=true;
-      data=glNormalizeState(remote.state);
-      try{
-        localStorage.setItem(STORE,JSON.stringify(data));
-        localStorage.setItem(glDirtyKey(uid),"0");
-        localStorage.setItem(glRevisionKey(uid),String(remote.sync_revision||0));
-      }catch(e){}
-      GL_CLOUD_APPLYING=false;
-      glSetSync("ok","Zsynchronizowano");
-      try{if(data.logs&&data.logs.length)recomputeLastByExercise();}catch(e){}
+      if(!gl74SameSyncUser(uid))return;
+      if(gl89ReceiveCloud(uid,remote))try{if(data.logs&&data.logs.length)recomputeLastByExercise(false);}catch(e){}
       home();
       return;
     }
@@ -12443,10 +12676,10 @@ exercise=window.exercise;
 var glAdminFinish0610=window.finishWorkout;
 window.finishWorkout=function(){
   if(!glIsManagedUser())return glAdminFinish0610.apply(this,arguments);
-  if(!current)return;if(!current.gymId)current.gym="CityFit";current.finishedAt=(current.autoFinishedByInactivity && current.finishedAt ? current.finishedAt : new Date().toISOString());
+  if(!current)return;if(!current.gymId)current.gym="CityFit";current.finishedAt=current.finishedAt||new Date().toISOString();
   var done=current,summary=volumeSummaryText(done),details="";
   (done.exercises||[]).forEach(function(e){details+="<div class='mu-summary-ex'><b>"+esc(e.name)+"</b>"+((e.sets||[]).length?(e.sets||[]).map(function(s,i){return "<div class='mu-summary-set'>Seria "+(i+1)+": "+esc(getSetLine(s))+"</div>";}).join(""):"<div class='mu-summary-set'>Brak wpisanych serii</div>")+"</div>";});
-  data.logs.unshift(done);data.draft=null;recomputeLastByExercise();safeSave();current=null;
+  data.logs.unshift(done);data.draft=null;recomputeLastByExercise(false);if(!safeSave())return false;current=null;
   var map=(glFlags().muscleMap!==false&&window.muscleVisualHtml)?window.muscleVisualHtml(done):"";
   render("<h1>Trening zakończony</h1><div class='badge'>Zapisano</div><div class='card'><h2>Podsumowanie</h2><div class='box'>"+esc(summary)+"</div></div>"+map+"<div class='card'><h2>Ćwiczenia</h2>"+details+"</div><button onclick='home()'>MENU</button>"+luxBottomNav("start"));
 };
@@ -12645,6 +12878,7 @@ window.applyExerciseSubstitution=function(){
   if(!glIsManagedUser())return gl063BaseApplySub.apply(this,arguments);
   if(!current||!current.exercises||!current.exercises[idx])return;
   var e=current.exercises[idx],newName=String(document.getElementById("subName").value||"").trim();
+  var beforeSwap=JSON.parse(JSON.stringify(e));
   var groupsText=String(document.getElementById("subGroups").value||"").trim(),type=String(document.getElementById("subType").value||"kg");
   if(!newName){alert("Wpisz nazwę zamiennika.");return;}
   if(!e.substituteOriginal){
@@ -12664,7 +12898,9 @@ window.applyExerciseSubstitution=function(){
   e.plan=e.managedSets+" × "+e.managedReps+" powt. — zamiana za: "+original.name;
   e.isSubstitute=true;e.excludeProgression=true;e.substituteFor=original.name;e.reportLast="Zamiana ćwiczenia — nie liczona do progresji.";
   e.sets=e.sets||[];
-  current.index=idx;data.draft=current;safeSave();exercise();
+  current.index=idx;data.draft=current;
+  if(!safeSave()){current.exercises[idx]=beforeSwap;alert('Nie zapisano zamiany. '+GymLogStorage.saveAdvice(data.storageError));return;}
+  exercise();
 };
 window.undoExerciseSubstitution=function(){
   if(!glIsManagedUser())return gl063BaseUndoSub.apply(this,arguments);
@@ -14248,10 +14484,11 @@ function gl069FinishStatus(text,state){
   }catch(e){}
 }
 
-async function gl069CheckpointUpsert(workout){
+async function gl069CheckpointUpsert(workout,uid){
   if(!navigator.onLine)return false;
   var s=await glEnsureSession();
   if(!s||!s.user||!s.user.id)return false;
+  if(s.user.id!==uid||!gl74SameSyncUser(uid))return false;
   var wid=gl069WorkoutId(workout);
   try{
     await glApi("/rest/v1/workout_finish_checkpoints?on_conflict=user_id,workout_id",{
@@ -14276,10 +14513,11 @@ async function gl069CheckpointUpsert(workout){
     return false;
   }
 }
-async function gl069CheckpointDelete(workoutId){
+async function gl069CheckpointDelete(workoutId,uid){
   if(!navigator.onLine)return false;
   var s=await glEnsureSession();
   if(!s||!s.user||!s.user.id)return false;
+  if(s.user.id!==uid||!gl74SameSyncUser(uid))return false;
   try{
     await glApi(
       "/rest/v1/workout_finish_checkpoints?user_id=eq."+encodeURIComponent(s.user.id)+
@@ -14313,11 +14551,9 @@ async function gl069RemoteContainsWorkout(workout){
   if(!s||!s.user||!s.user.id)return false;
   try{
     var remote=await glFetchRemoteState(s.user.id);
-    var found=gl069HasWorkout(remote&&remote.state&&remote.state.logs,workout);
-    if(found&&remote.sync_revision!=null){
-      try{localStorage.setItem(glRevisionKey(s.user.id),String(remote.sync_revision));}catch(e){}
-    }
-    return found;
+    // A single workout is not proof of the revision of the entire account.
+    var matches=(remote&&remote.state&&remote.state.logs||[]).filter(function(w){return gl069SameWorkout(w,workout);});
+    return gl74SameSyncUser(s.user.id)&&matches.length===1&&GymLogTraining.sameFinished(matches[0],workout);
   }catch(e){return false;}
 }
 
@@ -14327,7 +14563,7 @@ async function gl069FinalizeCompletedWorkout(workout){
 
   gl069FinishStatus(
     navigator.onLine
-      ?"Zapisano lokalnie • zabezpieczam trening w Supabase…"
+      ?"Zapisano na telefonie. Wysyłam trening do chmury…"
       :"Zapisano lokalnie • offline — synchronizacja dokończy się automatycznie.",
     "pending"
   );
@@ -14335,7 +14571,8 @@ async function gl069FinalizeCompletedWorkout(workout){
   if(!navigator.onLine)return false;
 
   // Independent per-workout cloud checkpoint first.
-  var checkpointOk=await gl069CheckpointUpsert(workout);
+  var checkpointOk=await gl069CheckpointUpsert(workout,uid);
+  if(!gl74SameSyncUser(uid))return false;
 
   // Then push the complete application state immediately (do not wait for debounce).
   var stateOk=await glPushCloudState();
@@ -14344,38 +14581,25 @@ async function gl069FinalizeCompletedWorkout(workout){
   var verified=false;
   if(stateOk)verified=await gl069RemoteContainsWorkout(workout);
 
-  // One retry if the full-state write returned but verification did not find the log.
-  if(!verified){
-    try{
-      if(!gl069HasWorkout(data.logs,workout)){
-        data.logs.unshift(workout);
-        try{recomputeLastByExercise();}catch(e){}
-        safeSave();
-      }
-      stateOk=await glPushCloudState();
-      if(stateOk)verified=await gl069RemoteContainsWorkout(workout);
-    }catch(e){}
-  }
-
+  if(!gl74SameSyncUser(uid))return false;
   if(verified){
-    await gl069CheckpointDelete(workout.workoutId);
+    if(checkpointOk)await gl069CheckpointDelete(workout.workoutId,uid);
     gl069JournalRemove(uid,workout.workoutId);
-    gl069FinishStatus("Trening bezpiecznie zapisany w Supabase.", "ok");
+    if(gl74SameSyncUser(uid))gl069FinishStatus("Trening potwierdzony w chmurze.", "ok");
     return true;
   }
 
   // Keep both the local journal and (when it succeeded) cloud checkpoint.
   gl069FinishStatus(
-    checkpointOk
-      ?"Trening ma kopię awaryjną w chmurze. Pełna synchronizacja dokończy się automatycznie."
-      :"Trening zapisany lokalnie. Synchronizacja dokończy się automatycznie po odzyskaniu połączenia.",
+    (checkpointOk?"Jest kopia awaryjna w chmurze. ":"Trening jest na telefonie. ")+
+    (GL74_SYNC_CONFLICT?"Wersje się różnią. Otwórz Synchronizację w ustawieniach.":"Chmura nie potwierdziła historii. Sprawdź synchronizację w ustawieniach."),
     "bad"
   );
   return false;
 }
 
 /* Final wrapper around ALL owner/managed finish modes.
-   The journal is written synchronously before any existing finish code runs. */
+   Commit the main log first. A failed finish must never be replayed as complete. */
 var gl069BaseFinishWorkout=window.finishWorkout;
 window.finishWorkout=function(){
   if(!current)return gl069BaseFinishWorkout.apply(this,arguments);
@@ -14392,32 +14616,14 @@ window.finishWorkout=function(){
     }catch(e){}
   }
 
-  var snap=null;
-  try{snap=JSON.parse(JSON.stringify(current));}catch(e){snap=current;}
-
-  if(uid&&snap)gl069JournalAdd(uid,snap);
-
+  var id=current.workoutId,test=current.testMode;
   var result=gl069BaseFinishWorkout.apply(this,arguments);
-
-  // Ensure the already-finalized log carries the stable ID/timing snapshot.
-  try{
-    if(snap&&!gl069HasWorkout(data.logs,snap)){
-      data.logs.unshift(snap);
-      data.draft=null;
-      try{recomputeLastByExercise();}catch(e){}
-      safeSave();
-    }else if(snap){
-      var saved=(data.logs||[]).find(function(x){return gl069SameWorkout(x,snap);});
-      if(saved){
-        saved.workoutId=snap.workoutId;
-        if(!saved.finishedAt)saved.finishedAt=snap.finishedAt;
-        if(saved.durationSeconds==null&&snap.durationSeconds!=null)saved.durationSeconds=snap.durationSeconds;
-        safeSave();
-      }
-    }
-  }catch(e){}
-
-  setTimeout(function(){gl069FinalizeCompletedWorkout(snap);},0);
+  if(test||!uid||data.storageError||data.draft||!gl74SameSyncUser(uid))return result;
+  var saved=data.logs.find(function(w){return w.workoutId===id&&w.finishedAt;});
+  if(!saved)return result;
+  var snap=JSON.parse(JSON.stringify(saved));
+  gl069JournalAdd(uid,snap);
+  setTimeout(function(){if(gl74SameSyncUser(uid))gl069FinalizeCompletedWorkout(snap);},0);
   return result;
 };
 finishWorkout=window.finishWorkout;
@@ -14440,13 +14646,21 @@ async function gl069RecoverPendingWorkouts(){
       var w=row&&row.workout;if(!w)return;
       if(!w.workoutId&&row.workout_id)w.workoutId=row.workout_id;
       var id=gl069WorkoutId(w);if(!seen[id]){seen[id]=1;all.push(w);}
+      else if(!GymLogTraining.sameFinished(all.find(function(x){return x.workoutId===id;}),w))seen[id]=-1;
     });
   }
 
+  if(!gl74SameSyncUser(uid)||current||data.storageError)return false;
+  all=all.filter(function(w){
+    if(seen[w.workoutId]===-1||!w.finishedAt||w.testMode)return false;
+    if(data.draft&&gl069SameWorkout(data.draft,w)&&!GymLogTraining.sameFinished(w,data.draft))return false;
+    return !data.logs.some(function(l){return gl069SameWorkout(l,w)&&!GymLogTraining.sameFinished(l,w);});
+  });
   if(!all.length)return false;
 
   var changed=false;
   all.forEach(function(w){
+    if(data.draft&&GymLogTraining.sameFinished(w,data.draft)){data.draft=null;changed=true;}
     if(!gl069HasWorkout(data.logs,w)){
       data.logs.unshift(w);
       changed=true;
@@ -14454,8 +14668,8 @@ async function gl069RecoverPendingWorkouts(){
   });
 
   if(changed){
-    try{recomputeLastByExercise();}catch(e){}
-    safeSave();
+    try{recomputeLastByExercise(false);}catch(e){}
+    if(!safeSave())return false;
   }
 
   if(!navigator.onLine){
@@ -14467,8 +14681,9 @@ async function gl069RecoverPendingWorkouts(){
 
   for(var i=0;i<all.length;i++){
     var w=all[i];
-    if(await gl069RemoteContainsWorkout(w)){
-      await gl069CheckpointDelete(w.workoutId);
+    if(!gl74SameSyncUser(uid))return false;
+    if(await gl069RemoteContainsWorkout(w)&&gl74SameSyncUser(uid)){
+      await gl069CheckpointDelete(w.workoutId,uid);
       gl069JournalRemove(uid,w.workoutId);
     }
   }
@@ -16945,6 +17160,7 @@ if(typeof window.glAdminExportWorkout==="function"){
       try{report=makeReport(JSON.parse(JSON.stringify(current)));}catch(e){try{report=makeReport(current);}catch(_e){report="";}}
     }
     var result=gl110BaseFinishWorkout.apply(this,arguments);
+    if(data.storageError)return result;
     if(enabled&&report){
       window.GL110_LAST_REPORT=report;
       try{navigator.clipboard&&navigator.clipboard.writeText(report).catch(function(){});}catch(e){}
@@ -19403,7 +19619,7 @@ if(typeof window.glAdminExportWorkout==="function"){
    0.71.9 — FINAL BUILD VERSION + HEADER CLEANUP
    ====================================================================== */
 (function(){
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 
   function gl119RoleLabel(){
     var p=window.GL_PROFILE||{};
@@ -19449,7 +19665,7 @@ if(typeof window.glAdminExportWorkout==="function"){
 
   var gl119BaseHome=window.home;
   window.home=home=function(){
-    VERSION="BETA 0.79.9";
+    VERSION="BETA 0.79.10";
     var r=gl119BaseHome.apply(this,arguments);
     requestAnimationFrame(function(){
       requestAnimationFrame(gl119FixStartHeader);
@@ -19589,7 +19805,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   /* Keep the final runtime version stable. */
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -19883,7 +20099,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return r;
   };
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -20186,7 +20402,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl122IsImpersonating=gl122IsImpersonating;
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -20260,7 +20476,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   });
 
   window.gl123ApplyPortrait=gl123ApplyPortrait;
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -20505,7 +20721,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return r;
   };
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -20638,7 +20854,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     try{glScheduleAuthRetry(400);}catch(e){}
   });
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -20801,7 +21017,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return gl126BaseDownload.call(this,log,logs,index,profile);
   };
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -22067,7 +22283,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   window.gl113OwnerPlanEditor=gl127OwnerPlanEditor;
   window.gl114OwnerPlanEditor=gl127OwnerPlanEditor;
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -22210,7 +22426,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl128ApplyOwnerPlanLast=gl128ApplyOwnerPlanLast;
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -22242,7 +22458,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl129RemoveOwnerDuplicateLast=gl129RemoveOwnerDuplicateLast;
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -22652,7 +22868,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   /* The structured 0.72.7 code importer already calls glPlanTextToConfig,
      so it automatically receives first-class warmups after this override. */
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -22946,7 +23162,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     }
   };
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -23057,7 +23273,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return list;
   };
 
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -23159,7 +23375,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   // Diagnostic helpers: no persistent state and no backend writes.
   window.gl133RepositionBottomNav=gl133OnResume;
   window.gl133PortalBottomNav=gl133PortalNav;
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -23429,7 +23645,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     }
     return saveSubBase.apply(this,arguments);
   };
-  VERSION="BETA 0.79.9";
+  VERSION="BETA 0.79.10";
 })();
 
 
@@ -23444,30 +23660,23 @@ if(typeof window.glAdminExportWorkout==="function"){
 
 /* ===== 0.74.0 quality layer and durable local workout recovery ===== */
 (function(){
-  var gl74BaseSafeSave=safeSave;
+  var gl74BaseSafeSave=safeSave,gl89LastSnapshot={};
   safeSave=function(){
     GL74_LOCAL_MUTATION++;
-    // A small, bounded local snapshot makes accidental plan edits reversible.
+    var s=glSession(),uid=s&&s.user&&s.user.id,prev=null;
     try{
-      if(!GL_CLOUD_APPLYING){
-        var s=glSession(),uid=s&&s.user&&s.user.id||"offline";
-        var prev=localStorage.getItem(STORE);
-        var old=Number(localStorage.getItem("GYMLOG_CRUSH_LAST_SNAPSHOT_AT_"+uid)||0);
-        if(prev&&prev.length<1000000&&Date.now()-old>60000){
-          localStorage.setItem("GYMLOG_CRUSH_STATE_SNAPSHOT_"+uid,prev);
-          localStorage.setItem("GYMLOG_CRUSH_LAST_SNAPSHOT_AT_"+uid,String(Date.now()));
-        }
-      }
+      if(!GL_CLOUD_APPLYING&&uid&&gl74SameSyncUser(uid)&&Date.now()-(gl89LastSnapshot[uid]||0)>60000)prev=localStorage.getItem(STORE);
     }catch(e){}
     var result=gl74BaseSafeSave.apply(this,arguments);
+    if(!result||!uid||!gl74SameSyncUser(uid)||GL_CLOUD_APPLYING)return result;
     try{
-      var s=glSession(),uid=s&&s.user&&s.user.id||"offline";
-      if(data&&data.draft&&Array.isArray(data.draft.exercises)){
-        localStorage.setItem("GYMLOG_CRUSH_RECOVERY_"+uid,JSON.stringify({savedAt:new Date().toISOString(),draft:data.draft}));
-      }else if(data&&!data.draft){
-        // A completed or manually discarded workout must not be restorable as
-        // a second unfinished workout. Finished sessions have their own journal.
-        localStorage.removeItem("GYMLOG_CRUSH_RECOVERY_"+uid);
+      var db=GymLogStorage.backups();
+      if(prev){
+        gl89LastSnapshot[uid]=Date.now();
+        db.snapshot(uid,'previous',prev).catch(function(){gl89LastSnapshot[uid]=0;});
+      }
+      if(data.draft&&Array.isArray(data.draft.exercises)&&!data.draft.testMode){
+        db.snapshot(uid,'draft',JSON.stringify({savedAt:new Date().toISOString(),draft:data.draft})).catch(function(){});
       }
     }catch(e){}
     return result;
@@ -23570,7 +23779,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     // remains enforced when an active workout is resumed or displayed.
     var form=document.getElementById('tr');
     if(!current && form && document.getElementById('date'))return false;
-    var w=draft();if(!w||w.pauseV1)return false;
+    var w=draft();if(!w||w.pauseV1||data.storageError)return false;
     var at=ensureClock(w);
     if(!at||Date.now()-at<THRESHOLD)return false;
     BUSY=true;
@@ -23585,8 +23794,8 @@ if(typeof window.glAdminExportWorkout==="function"){
       try{data.draft=current;safeSave();}catch(e){}
       pauseRest();
       window.finishWorkout();
-      try{localStorage.removeItem(clockKey());}catch(e){}
       if(data&&data.draft){throw new Error('Zakończenie nie usunęło szkicu');}
+      try{localStorage.removeItem(clockKey());}catch(e){}
       var app=document.getElementById('app');
       if(app){var banner=document.createElement('div');banner.className='card gl74-idle-banner';
         banner.textContent='Trening zakończony automatycznie po 30 minutach bezczynności. Czas zakończenia: '+new Date(at).toLocaleString('pl-PL')+'.';
@@ -23752,7 +23961,7 @@ if(window.GymLogLeague){
     request:function(path,options){return glApi(path,options);},
     getData:function(){return data;},
     save:function(){safeSave();},
-    activeWorkout:function(){return !!(current||data&&data.draft);},
+    activeWorkout:function(){return !!(current||data&&data.draft||window.glFree?.active());},
     render:function(markup){return render(markup);},
     nav:function(tab){return luxBottomNav(tab);},
     goHome:function(){home();},
@@ -24264,6 +24473,26 @@ clonePlanForGymV31=function(plan,gym){
   var startingGym=null,weightFormUser='',sleepFormUser='',gymFormUser='';
   function user(){var s=glSession();return s&&s.user&&s.user.id||'';}
   function accountReady(){return !!user()&&STORE===glUserStore(user())&&String((window.GL_PROFILE||{}).id)===user();}
+  var migrating=null;
+  window.gl89PrepareStorage=function(){
+    var uid=user(),store=STORE;
+    if(!uid||store!==glUserStore(uid))return Promise.resolve();
+    if(migrating&&migrating.uid===uid)return migrating.task;
+    var job={uid:uid};migrating=job;
+    job.task=Promise.resolve().then(function(){
+      return window.GymLogStorage.backups().migrate(uid,function(){return user()===uid&&store===STORE;});
+    }).catch(function(){/* Unverified copies stay in place. The main save is checked separately. */})
+      .finally(function(){if(migrating===job)migrating=null;});
+    return job.task;
+  };
+  async function syncNow(){
+    var uid=user(),store=STORE;
+    await window.gl89PrepareStorage();
+    if(!accountReady()||uid!==user()||store!==STORE||GL_CLOUD_APPLYING)return false;
+    if(data.storageError&&!safeSave())return false;
+    if(!navigator.onLine)return false;
+    return glPushCloudState();
+  }
   function owner(){return !!user()&&STORE===glUserStore(user())&&glIsAdmin()&&String((window.GL_PROFILE||{}).id)===user()&&(!window.gl122IsImpersonating||!window.gl122IsImpersonating());}
   function shared(p,n,m){var k=String(p).toLowerCase().trim().replace(/\s+/g,' ')+'::'+String(n).toLowerCase().trim().replace(/\s+/g,' ');return Object.prototype.hasOwnProperty.call(m,k)?m[k]==='shared':window.GymLogSharedOwner.defaultShared(n);}
   function managedModel(plans){
@@ -24350,6 +24579,7 @@ clonePlanForGymV31=function(plan,gym){
   render=window.render=function(markup){
     if(typeof markup==='string'&&!markup.includes('gl76-workspace')&&W.beforeNavigate&&!W.beforeNavigate())return;
     if(typeof markup==='string'){
+      if(window.glFree)markup=window.glFree.decorate(markup);
       if(glIsManagedUser()&&current&&current.gymId&&markup.includes('lux-current-card'))markup='<div class="gl77-active-gym">Siłownia: <b>'+h(window.gl77GymNameForId(current.gymId)||current.gym)+'</b></div>'+markup;
       markup=markup.replace(/<div class=['"]gl085-metric['"]>(<div class=['"]gl085-metric-label['"]>Waga<\/div>[\s\S]*?<div class=['"]gl085-metric-note['"]>Aktualna<\/div>)<\/div>/g,'<button type="button" class="gl085-metric gl77-weight" onclick="gl77WeightEntry()" aria-label="Dodaj nową wagę">$1</button>');
       markup=markup.replace(/<div class=['"]gl085-metric['"]>(<div class=['"]gl085-metric-label['"]>Sen<\/div>[\s\S]*?<div class=['"]gl085-metric-note['"]>Ostatni wpis<\/div>)<\/div>/g,'<button type="button" class="gl085-metric gl77-sleep" onclick="gl77SleepEntry()" aria-label="Dodaj wpis snu">$1</button>');
@@ -24366,8 +24596,14 @@ clonePlanForGymV31=function(plan,gym){
   window.gl76AdvancedEditor=function(){return window.gl76OpenPlans();};
   W.install({user:user,isOwner:owner,scopeName:gymName,scopes:function(m,p){return Object.keys(m.plans[p].scopes).filter(function(g){return owner()||g!=='GLOBAL';});},canEdit:function(){return gl064PlanEditEnabled();},canUpdateGoals:function(){return glIsManagedUser()&&glFlags().goalUpdate===true;},oldEditor:function(){if(glIsManagedUser()&&glFlags().goalUpdate===true)return window.gl110SelfManagedGoalsView();return oldEditor();},
     model:model,data:function(){return data;},home:function(){return home();},settings:function(){return window.GymLogLeague.settings();},render:function(markup){return render(markup);},nav:function(){return luxBottomNav('start');},
-    remote:function(){return glFetchRemoteState(user());},sync:function(){if(data.storageError&&!safeSave())return Promise.resolve(false);return glPushCloudState();},
-    status:function(){var r=receipt();return {localAt:r.localAt,confirmedAt:r.confirmedAt,revision:localStorage.getItem(glRevisionKey(user())),dirty:localStorage.getItem(glDirtyKey(user()))==='1',conflict:conflict(),syncing:GL74_SYNCING,online:navigator.onLine,storageError:data.storageError||''};},
+    remote:function(){return glFetchRemoteState(user());},sync:syncNow,
+    status:function(){
+      var r=receipt(),revision=localStorage.getItem(glRevisionKey(user()));
+      return {localAt:r.localAt,confirmedAt:r.confirmedAt,revision:revision,
+        confirmed:r.confirmedAt&&String(r.confirmedRevision)===revision,
+        dirty:localStorage.getItem(glDirtyKey(user()))==='1',conflict:conflict(),
+        syncing:GL74_SYNCING,online:navigator.onLine,storageError:data.storageError||''};
+    },
     capturePlans:function(){return owner()?{kind:'owner',model:model()}:{kind:'client',state:C.read(data),plans:M.copy(glManagedPlans()),profile_version:window.GymLogReliability.profileVersion(window.GL_PROFILE)};},
     restorePlans:async function(snapshot,expected,uid){
       if(uid!==user()||!accountReady()||!gl064PlanEditEnabled()||current||data.draft||conflict())throw Error('Konto, uprawnienia lub trening zmieniły się.');
@@ -24628,7 +24864,7 @@ clonePlanForGymV31=function(plan,gym){
     try{
       await glEnsureSession();
       var row=await glFetchRemoteState(uid);
-      if(uid!==user()||store!==STORE||epoch!==GL74_LOCAL_MUTATION||current||data.draft||!accountReady())return false;
+      if(uid!==user()||store!==STORE||epoch!==GL74_LOCAL_MUTATION||current||data.draft||data.storageError||!accountReady())return false;
       var state=glSanitizeState(),rev=Number(row.sync_revision);
       if(!Number.isSafeInteger(rev)||rev<1||!row.state)return false;
       if(M.stable(state)===M.stable(row.state)){
@@ -24640,7 +24876,7 @@ clonePlanForGymV31=function(plan,gym){
       }
       if(!window.GymLogTraining.appendOnlyState(state,row.state))return false;
       await window.GymLogStorage.saveConflict(uid,{detectedAt:new Date().toISOString(),state:state,remote:row,operation:'verified-append-only-recovery'});
-      if(uid!==user()||store!==STORE||epoch!==GL74_LOCAL_MUTATION||current||data.draft||!accountReady()||!conflict())return false;
+      if(uid!==user()||store!==STORE||epoch!==GL74_LOCAL_MUTATION||current||data.draft||data.storageError||!accountReady()||!conflict())return false;
       var rows=await glApi('/rest/v1/user_app_state?user_id=eq.'+encodeURIComponent(uid)+'&sync_revision=eq.'+rev,{method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({state:state,schema_version:1,client_updated_at:new Date().toISOString()})});
       if(uid!==user()||store!==STORE)return false;
       if(!Array.isArray(rows)||rows.length!==1||!Number.isSafeInteger(Number(rows[0].sync_revision))||Number(rows[0].sync_revision)<=rev)return false;
@@ -24662,9 +24898,9 @@ clonePlanForGymV31=function(plan,gym){
       await glEnsureSession();unchanged();
       var row=await glFetchRemoteState(uid);unchanged();
       var rev=Number(row.sync_revision);if(!Number.isSafeInteger(rev)||rev<1)throw Error('Nie potwierdzono rewizji chmury.');
-      var merged=window.GymLogTraining.mergeHistory(data,row.state||{}),count=merged.added.logs+merged.added.cardioSessions;
+      var merged=window.GymLogTraining.mergeHistory(data,row.state||{}),count=merged.added.logs+merged.added.cardioSessions+merged.added.freeSessionsV1;
       if(!count){alert('Wszystkie treningi są już w chmurze. Plany i pozostałe różnice pozostają do porównania.');return;}
-      if(!confirm('Dodać do chmury brakujące sesje: '+merged.added.logs+' siłowych i '+merged.added.cardioSessions+' cardio?\n\nIstniejące treningi i plany w obu wersjach pozostaną zachowane. Konflikt pozostałych danych nie zostanie rozstrzygnięty. Ranking korzysta z zapisów chmurowych.'))return;
+      if(!confirm('Dodać do chmury brakujące sesje: '+merged.added.logs+' z planem, '+merged.added.freeSessionsV1+' bez planu i '+merged.added.cardioSessions+' cardio?\n\nIstniejące treningi i plany w obu wersjach pozostaną zachowane. Konflikt pozostałych danych nie zostanie rozstrzygnięty. Ranking korzysta z zapisów chmurowych.'))return;
       unchanged();
       await window.GymLogStorage.saveConflict(uid,{detectedAt:new Date().toISOString(),state:glSanitizeState(),remote:row,operation:'history-only-merge'});
       unchanged();
@@ -24677,7 +24913,7 @@ clonePlanForGymV31=function(plan,gym){
       GL74_SYNC_CONFLICT={uid:uid,reason:'Historie połączono. Pozostałe dane wymagają porównania.',remote:rows[0],detectedAt:new Date().toISOString()};
       glSetSync('bad','Treningi wysłane — porównaj pozostałe dane');
       alert('Dodano brakujące sesje do chmury. Odśwież ranking. Plan telefonu nie został zastąpiony; pozostałe różnice nadal wymagają porównania.');window.gl76SyncView();
-    }catch(e){alert(String(e.message||e));}finally{resolving=false;}
+    }catch(e){alert(GymLogStorage.isQuota(e)?GymLogStorage.saveAdvice(e):String(e.message||e));}finally{resolving=false;}
   };
   window.gl74ResolveConflict=async function(choice){
     if(resolving||recovering||!['local','cloud'].includes(choice))return;
@@ -24714,7 +24950,7 @@ clonePlanForGymV31=function(plan,gym){
       if(GL74_LOCAL_MUTATION!==epoch)setTimeout(function(){if(user()===uid)glPushCloudState();},1000);
       window.gl76CloudConfirmed(rows[0].sync_revision);GL74_SYNC_CONFLICT=null;
       glSetSync('ok','Zapisano wybraną wersję');window.gl76SyncView();
-    }catch(e){alert(String(e.message||e));}finally{resolving=false;}
+    }catch(e){alert(GymLogStorage.isQuota(e)?GymLogStorage.saveAdvice(e):String(e.message||e));}finally{resolving=false;}
   };
 })();
 
@@ -25028,7 +25264,7 @@ clonePlanForGymV31=function(plan,gym){
     });
     var summary=total?'Planowane serie robocze: '+done+' z '+total+' wykonanych.':'Trening bez określonej liczby serii roboczych.';
     var body=finishing?(pending.length?'<h2>Do zrobienia</h2>'+pending.join(''):'<p>Wszystkie zaplanowane ćwiczenia rozliczone.</p>')+(skips.length?'<h2>Celowo pominięte</h2>'+skips.join(''):'')+
-      '<button class="gl85-finish" onclick="gl85Finish()">Zakończ trening</button>':rows;
+      '<p id="gl78SetMessage" class="error" role="alert"></p><button class="gl85-finish" onclick="gl85Finish()">Zakończ trening</button><button class="secondary" onclick="gl74ExportState()">Zapisz kopię na telefonie</button>':rows;
     render('<main class="gl78-training gl85-overview"><button class="secondary" onclick="exercise()">← Wróć do ćwiczenia</button><header><div class="lux-kicker">'+h(current.training)+' · '+h(current.gym||'')+'</div><h1>'+(finishing?'Podsumowanie treningu':'Ćwiczenia w treningu')+'</h1><p>'+summary+'</p>'+(finishing?'':eta())+'</header>'+sessionSummary(current,true)+body+'</main>'+luxBottomNav('start'));
   }
   window.gl85Overview=function(){try{validScreen();showOverview(false);}catch(e){error(e);}};
@@ -25047,7 +25283,7 @@ clonePlanForGymV31=function(plan,gym){
     if(!safeSave()||localStorage.getItem(STORE)!==JSON.stringify(data)){data=before;current=beforeCurrent;data.draft=current;throw Error('Nie zapisano korekty. Zwolnij miejsce na urządzeniu.');}
     editing=null;exercise();
   }catch(e){error(e);}};
-  window.exercise=exercise=function(){
+  window.exercise=exercise=function(options){
     if(ready()&&current?.pauseV1&&current.exercises?.[idx])return pausedView();
     if(typeof window.gl74CheckWorkoutInactivity==='function'&&window.gl74CheckWorkoutInactivity())return;
     if(!current||!current.exercises||!current.exercises[idx])return home();
@@ -25055,7 +25291,8 @@ clonePlanForGymV31=function(plan,gym){
     // Push registration also uses this ID. Create it before the first save,
     // input buffer, rest deadline or asynchronous notification can use a fallback.
     if(!current.workoutId&&typeof gl069WorkoutId==='function')gl069WorkoutId(current);
-    current.index=idx;data.draft=current;safeSave();
+    var unchanged=options?.justSaved===current&&data.draft===current&&current.index===idx;
+    current.index=idx;data.draft=current;if(!unchanged)safeSave();
     var e=current.exercises[idx],sets=e.sets||[],sg=getSuggestion(e)||{},all=planned(e),count=sets.filter(function(s){return !s.skipped&&s.s!=='pominięte';}).length,slot=all[count],last=null;
     last=previousExercise(e);
     var lastResult=(last&&last.sets||[]).filter(function(s){return !s.skipped && s.s!=='rozgrzewka';}).map(setText).join('\n')||'Brak porównywalnego wyniku.';
@@ -25065,6 +25302,7 @@ clonePlanForGymV31=function(plan,gym){
     if(!slot&&sg.s==='rozgrzewka')status='rozgrzewka';
     var extraTimer=(current.training==='CORE'||e.timed||e.exerciseTimer)?'<details class="card"><summary>Timer ćwiczenia</summary><div id="exerciseTimer" class="timer">00:00</div><input id="exerciseTimerCustom" aria-label="Czas ćwiczenia w sekundach" inputmode="numeric"><button onclick="startExerciseTimer(0)">Start</button><button class="secondary" onclick="stopExerciseTimer()">Stop</button></details>':'';
     render('<main class="gl78-training"><header><div class="lux-kicker">'+h(current.training)+' · '+h(current.gym||'')+'</div><div class="gl87-controls"><button class="gl85-counter secondary" onclick="gl85Overview()">Ćwiczenie '+(idx+1)+' z '+current.exercises.length+' · Lista ›</button><button type="button" class="gl85-counter gl87-pause secondary" onclick="gl87Pause()" aria-label="Wstrzymaj trening">Pauza</button></div><h1>'+h(e.name)+'</h1><p>Przerwa: '+h(restDescription(e))+' · Czas treningu: <span id="luxWorkoutClock">'+h(luxElapsedText())+'</span></p>'+eta()+'<div id="timer" class="timer" aria-label="Pozostały czas przerwy" aria-live="off">00:00</div></header>'+(current.testMode?'<p class="card">TRYB TESTOWY — bez zapisu historii.</p>':'')+extraTimer+'<section class="card"><details><summary>Ostatni wynik</summary><pre>'+h(lastResult)+'</pre></details><h2>Teraz: '+h(target)+'</h2>'+priorLine(T.nextTarget(current,idx,false))+hint(e,last,slot,sets)+'<details><summary>Cały cel i wskazówki</summary><pre>'+h(e.plan||'')+'</pre>'+(e.autoRestRecord?'<p>Automatyczna przerwa zależy od ciężaru.</p>':'')+(isBodyweightExercise(e)?'<p>0 = masa ciała; plus = dodatkowy ciężar; minus = asysta.</p>':'')+'</details>'+(exerciseProgress(e).state==='open'?'<button class="secondary gl85-defer" onclick="gl85Later()">Odłóż ćwiczenie na później</button>':'')+'</section><section class="card"><div class="gl78-entry"><label>Ciężar (kg)<input id="sw" inputmode="decimal" value="'+h(sg.w||'')+'"></label><label>Powtórzenia<input id="sr" inputmode="numeric" value="'+h(sg.r||'')+'"></label></div><label>Status serii<select id="ss">'+statuses.map(function(s){return '<option'+(s===status?' selected':'')+'>'+h(s)+'</option>';}).join('')+'</select></label><details><summary>Notatka do serii</summary><input id="sn" aria-label="Notatka do serii" value="'+h(sg.n||'')+'"></details><p id="gl78SetMessage" role="status" aria-live="polite"></p><button class="gl78-save" onclick="saveSet()">ZAPISZ SERIĘ + PRZERWA</button>'+(lastSet(e)?'<button class="secondary" onclick="gl78CopySet()">Powtórz poprzednią serię</button>':'')+'</section><section class="card"><h2>Zapisane serie ('+sets.length+')</h2>'+sets.map(function(s,i){return '<div class="gl78-saved"><span>'+h((i+1)+'. '+setText(s))+'</span>'+(!s.skipped?'<button class="secondary" aria-label="Edytuj serię '+(i+1)+'" onclick="gl78EditSet('+i+')">Edytuj</button>':'')+'</div>';}).join('')+(sets.length?'<button class="secondary" onclick="deleteLastSet()">Usuń ostatnią serię</button>':'')+'</section><div class="gl76-row-actions"><button class="secondary" onclick="skipExerciseView()">Pomiń ćwiczenie</button><button class="secondary" onclick="substituteExerciseView()">Zamień ćwiczenie</button></div><div class="gl76-row-actions"><button class="secondary" onclick="prevExercise()">Poprzednie</button><button onclick="nextExercise()">Następne</button></div><button onclick="confirmFinishWorkout()">Zakończ trening</button></main>'+luxBottomNav('start'));
+    if(data.storageError)error(Error('Szkic czeka na zapis. '+GymLogStorage.saveAdvice(data.storageError)));
     rest.tick();luxStartWorkoutClock();
   };
   var save=window.saveSet;
@@ -25087,7 +25325,41 @@ clonePlanForGymV31=function(plan,gym){
   function uid(){var s=glSession();return s&&s.user&&s.user.id||'';}
   function ready(){return !!uid()&&STORE===glUserStore(uid())&&String((window.GL_PROFILE||{}).id)===uid();}
   function key(w){return w&&String(w.workoutId||w.id||w.createdAt||'');}
-  function warning(message){var n=document.getElementById('gl78SetMessage')||document.getElementById('gl76Message');if(n)n.textContent=message;}
+  var recoveryView=null;
+  window.gl74RecoveryView=async function(){
+    if(!ready())return;
+    var user=uid(),store=STORE,token={user:user};
+    recoveryView=token;
+    render('<main class="gl76-workspace"><p id="gl89Search" role="status">Szukam kopii treningów na tym telefonie…</p></main>'+luxBottomNav('start'));
+    var bundle;
+    try{bundle=await GymLogStorage.backups().copies(user);}catch(e){bundle={records:[],incomplete:true};}
+    if(!ready()||uid()!==user||STORE!==store||token!==recoveryView||!document.getElementById('gl89Search'))return;
+    var results=GymLogStorage.findWorkouts(bundle,data);token.results=results;
+    var html='<main class="gl76-workspace"><button class="secondary" onclick="gl76SyncView()">← Synchronizacja</button><h1>Kopie treningów</h1><p>Tu znajdziesz szkic i zapisy różniące się od historii. Przeglądanie i eksport nie zmieniają konta.</p>';
+    if(results.incomplete)html+='<p class="error">Nie udało się odczytać wszystkich kopii. Spróbuj ponownie.</p>';
+    if(!results.versions.length)html+='<p>W odczytanych kopiach nie znaleziono innych wersji treningów.</p>';
+    results.versions.forEach(function(item){
+      var w=item.workout;
+      html+='<details class="card"><summary>'+h(w.date)+' · '+h(w.training)+' · '+h(w.gym)+' · Serie: '+item.count+'</summary><p>'+h(item.source)+'</p>';
+      w.exercises.forEach(function(e){
+        if(e.sets?.length)html+='<h3>'+h(e.name)+'</h3>'+e.sets.map(function(s){return '<p>'+h(typeof s==='string'?s:s?.line||[s?.w,s?.r,s?.s,s?.n].join(' · '))+'</p>';}).join('');
+      });
+      html+='</details>';
+    });
+    if(results.inputs.length){
+      html+='<section class="card"><h2>Pola z formularza</h2><p>To mogą być podpowiedzi. Nie potwierdzają wykonania serii.</p>';
+      results.inputs.forEach(function(r){html+='<p>'+h(new Date(r.at).toLocaleString('pl-PL'))+' · '+h(r.name)+' · '+h([r.fields.w,r.fields.r,r.fields.s,r.fields.n].join(' · '))+'</p>';});
+      html+='</section>';
+    }
+    if(results.inputs.length||results.versions.length)html+='<button id="gl89Download" onclick="gl89ExportWorkouts()">Eksportuj znalezione zapisy</button>';
+    render(html+'</main>'+luxBottomNav('start'));
+  };
+  window.gl89ExportWorkouts=function(){
+    if(!ready()||uid()!==recoveryView?.user||!recoveryView.results||!document.getElementById('gl89Download'))return;
+    var link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recoveryView.results,null,2)],{type:'text/plain'}));
+    link.href=url;link.download='GymLog-kopie-treningow.txt';link.click();setTimeout(function(){URL.revokeObjectURL(url);},60000);
+  };
+  function warning(message){var n=document.getElementById('gl78SetMessage')||document.getElementById('gl76Message');if(n){n.textContent=message;n.scrollIntoView?.({block:'nearest'});}else if(data.storageError)alert(message);}
   var entries=R.entries({storage:localStorage,now:Date.now,warning:warning}),undos=R.undo({storage:localStorage,now:Date.now,warning:warning});
   function scope(){var e=current&&current.exercises&&current.exercises[idx];return ready()&&key(current)&&e?{user:uid(),workout:key(current),gym:current.gymId||current.gym||'',plan:current.training,index:idx,name:e.name,slot:(e.sets||[]).length}:null;}
   function capture(){
@@ -25168,8 +25440,8 @@ clonePlanForGymV31=function(plan,gym){
     if(result&&result.profile){versions.set(result.profile,R.profileVersion(result.profile));if(source&&result.profile_version){versions.set(source,result.profile_version);if(c&&c.profile===source)c.gl79Version=result.profile_version;}}
     (result&&result.users||[]).forEach(function(profile){versions.set(profile,R.profileVersion(profile));});return result;
   };
-  function busy(){return !GL_AUTH_READY||!ready()||!!(window.GL82_PLAN_OPERATION||(window.glSyncResolutionBusy&&window.glSyncResolutionBusy())||current||data.draft||window.GymLogWorkspace.hasUnsavedChanges()||document.getElementById('tr')||document.getElementById('gl86History')||['gl77Weight','gl77Sleep','gl78EditW'].some(function(id){var n=document.getElementById(id);return n&&String(n.value).trim();}));}
-  function guardStart(fn){return function(){if(activationLock>Date.now()){warning('Trwa aktualizacja aplikacji. Poczekaj chwilę.');return;}return fn.apply(this,arguments);};}
+  function busy(){return !GL_AUTH_READY||!ready()||!!(window.glFree?.busy()||window.GL82_PLAN_OPERATION||(window.glSyncResolutionBusy&&window.glSyncResolutionBusy())||current||data.draft||window.GymLogWorkspace.hasUnsavedChanges()||document.getElementById('tr')||document.getElementById('gl86History')||['gl77Weight','gl77Sleep','gl78EditW'].some(function(id){var n=document.getElementById(id);return n&&String(n.value).trim();}));}
+  function guardStart(fn){return function(){if(window.glFree?.active())return window.glFree.open();if(activationLock>Date.now()){warning('Trwa aktualizacja aplikacji. Poczekaj chwilę.');return;}return fn.apply(this,arguments);};}
   if(typeof window.startWorkout==='function')window.startWorkout=guardStart(window.startWorkout);
   if(typeof window.glManagedStartWorkout==='function')window.glManagedStartWorkout=glManagedStartWorkout=guardStart(window.glManagedStartWorkout);
   if(typeof window.resumeDraft==='function')window.resumeDraft=guardStart(window.resumeDraft);
@@ -25209,7 +25481,10 @@ clonePlanForGymV31=function(plan,gym){
     try{
       var result=finish.apply(this,arguments);
       if(user!==uid())return result;
-      if(data.storageError){data=before;current=beforeCurrent;data.draft=current;warning('Nie udało się zakończyć trwałego zapisu. Szkic zachowano do ponowienia.');return;}
+      if(data.storageError){
+        var cause=data.storageError;data=before;current=beforeCurrent;data.draft=current;data.storageError=cause;
+        warning('Nie zakończono treningu. '+GymLogStorage.saveAdvice(cause)+' Szkic pozostaje otwarty.');return;
+      }
       var completed=(data.logs||[]).find(function(l){return l.finishedAt&&sameWorkout(l,beforeCurrent);});
       if(completed&&!data.draft&&current&&sameWorkout(current,beforeCurrent))current=null;
       if(completed&&!data.draft&&window.gl88Finished)window.gl88Finished(completed);
@@ -25219,11 +25494,39 @@ clonePlanForGymV31=function(plan,gym){
   window.gl79ApplyUpdate=function(){requestUpdate(true);window.gl79UpdatesView();};
   window.gl79UpdatesView=function(){render('<main class="gl76-workspace"><button class="secondary" onclick="GymLogLeague.settings()">← Ustawienia</button><h1>Wersja i aktualizacje</h1><div class="card"><h2>'+h(R.version)+'</h2><ul>'+R.notes.map(function(n){return '<li>'+h(n)+'</li>';}).join('')+'</ul><p>'+(waiting?(busy()?'Nowa wersja czeka na zakończenie treningu lub zapisanie otwartego formularza.':'Nowa wersja jest gotowa. Aplikacja sprawdza otwarte karty przed aktualizacją.'):'Aktualna wersja na tym urządzeniu. Sprawdzanie nowych wersji wymaga połączenia z internetem.')+'</p>'+(waiting?'<button onclick="gl79ApplyUpdate()">Zaktualizuj, gdy będzie można</button>':'')+'</div></main>'+luxBottomNav('start'));};
   setInterval(function(){showUndo();if(waiting&&!checking&&!busy())requestUpdate();},1000);
-  window.gl79CloseReleaseNotes=function(){var n=document.getElementById('gl79Release');if(n)n.remove();};
-  window.addEventListener('load',function(){setTimeout(function(){
-    if(!ready()||busy()||!document.createElement)return;var name='GYMLOG_CRUSH_UPDATE_NOTES_'+uid(),r=null;try{r=JSON.parse(localStorage.getItem(name)||'null');}catch(e){}if(!r)return;
-    var dialog=document.createElement('section');dialog.id='gl79Release';dialog.className='gl79-release';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','Nowości w aplikacji');dialog.innerHTML='<div class="card"><h2>'+h(r.version)+'</h2><ul>'+(r.notes||[]).map(function(n){return '<li>'+h(n)+'</li>';}).join('')+'</ul><button onclick="gl79CloseReleaseNotes()">Gotowe — przejdź do aplikacji</button></div>';document.body.appendChild(dialog);try{localStorage.removeItem(name);}catch(e){}
-  },1000);});
+  // A worker notification is only a signal. Always use the installed shell's notes.
+  var pendingKey='GYMLOG_CRUSH_RELEASE_PENDING',seenKey='GYMLOG_CRUSH_RELEASE_SEEN',shown=false;
+  var previous=window.glPreviousSplashVersion,upgrade=!!previous&&'BETA '+previous!==R.version;
+  try{if(upgrade)localStorage.setItem(pendingKey,R.version);}catch(e){}
+  function showUpdate(){
+    if(shown||!document.createElement||!GL_AUTH_READY||document.hidden||current||!ready())return;
+    if(document.getElementById('gl751Splash')?.classList.contains('gl751-visible'))return;
+    if(!document.querySelector('.gl085-dashboard'))return;
+    var handoff='GYMLOG_CRUSH_UPDATE_NOTES_'+uid(),pending=upgrade;
+    try{
+      if(localStorage.getItem(seenKey)===R.version){shown=true;return;}
+      pending=pending||localStorage.getItem(pendingKey)===R.version||JSON.parse(localStorage.getItem(handoff)||'null')?.version===R.version;
+    }catch(e){}
+    if(!pending){shown=true;return;}
+    var dialog=document.createElement('dialog');dialog.id='gl79Release';dialog.className='gl90-release';
+    dialog.setAttribute('aria-labelledby','gl90ReleaseTitle');
+    dialog.innerHTML='<div class="gl90-tag">GYMLOG CRUSH · '+h(R.version)+'</div><h2 id="gl90ReleaseTitle">Co nowego?</h2><ul>'+R.notes.map(function(n){return '<li>'+h(n)+'</li>';}).join('')+'</ul><button onclick="gl79CloseReleaseNotes()">Przejdź do aplikacji</button>';
+    dialog.addEventListener('cancel',function(e){e.preventDefault();window.gl79CloseReleaseNotes();});
+    document.body.appendChild(dialog);if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+    shown=true;
+  }
+  window.gl79CloseReleaseNotes=function(){
+    var n=document.getElementById('gl79Release');if(!n)return;
+    n.remove();try{
+      localStorage.setItem(seenKey,R.version);
+      if(localStorage.getItem(pendingKey)===R.version)localStorage.removeItem(pendingKey);
+      var k='GYMLOG_CRUSH_UPDATE_NOTES_'+uid();
+      if(JSON.parse(localStorage.getItem(k)||'null')?.version===R.version)localStorage.removeItem(k);
+    }catch(e){}
+  };
+  window.addEventListener('load',function(){setTimeout(showUpdate,350);});
+  setInterval(function(){if(!shown)showUpdate();},750);
+  window.gl90CanStart=function(){return activationLock<=Date.now()&&ready()&&GL_AUTH_READY;};
   window.GymLogReliabilityBridge={scope:scope,capture:capture,entries:entries,undo:undos,enhance:enhance,busy:busy,requestUpdate:requestUpdate};
   var planCopies=[],copyUser='',copyRequest=0;
   window.gl82PlanBackupsView=async function(){
@@ -25364,9 +25667,203 @@ clonePlanForGymV31=function(plan,gym){
   window.glAdminEditWorkout=function(i,page){open('admin',i,'',page);};
 })();
 
+/* Exercise details live in memory only. Finish can commit one compact
+   aggregate to the account, separate from plan logs and progression. */
+(function(){
+  'use strict';
+  var h=window.GymLogTraining.escape,session=null,interval=0;
+  var durations=[90,120,150,180];
+  function el(id){return document.getElementById(id);}
+  function user(){var id=glSession()?.user?.id;return id&&STORE===glUserStore(id)&&window.GL_PROFILE?.id===id?id:null;}
+  function clear(){clearInterval(interval);interval=0;session=null;}
+  function state(){
+    if(session&&session.user!==user())clear();
+    return session;
+  }
+  function active(){return !!state()?.started;}
+  function clock(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+  function summary(s,now){
+    var names=new Set(),sets=0;
+    s.items.forEach(function(e){
+      if(!e.sets.length)return;
+      var name=e.name.normalize('NFKC').trim().toLocaleLowerCase('pl').replace(/\s+/g,' ');
+      if(!name)return;
+      names.add(name);sets+=e.sets.length;
+    });
+    return {id:s.id,date:s.date,durationSeconds:Math.max(0,Math.floor((now-s.started)/1000)),exerciseCount:names.size,setCount:sets};
+  }
+  function qualifies(v){return v.durationSeconds>=1800&&v.exerciseCount>=3&&v.setCount>=9&&v.setCount>=v.exerciseCount;}
+  function progress(v){
+    function metric(n,min,label){return '<span class="'+(n>=min?'met':'')+'"><b>'+(n>=min?'✓ ':'')+n+' / '+min+'</b>'+label+'</span>';}
+    return '<div class="gl90-score-title"><b>CRUSH League</b><span>'+(qualifies(v)?'Warunki spełnione · 5 pkt':'Cel · 5 pkt')+'</span></div>'+
+      '<div class="gl90-metrics">'+metric(Math.floor(v.durationSeconds/60),30,'minut')+metric(v.exerciseCount,3,'różne ćw.')+metric(v.setCount,9,'serii')+'</div>';
+  }
+  function tabs(free){
+    return '<div class="gl90-tabs" role="group" aria-label="Tryb treningu">'+
+      '<button type="button" aria-pressed="'+!free+'" '+(free?'onclick="glFree.plan()"':'')+'>Z planem</button>'+
+      '<button type="button" aria-pressed="'+free+'" '+(!free?'onclick="glFree.open()"':'')+'>Bez planu</button></div>';
+  }
+  function decorate(html){
+    if(active()&&html.includes('gl085-dashboard'))html=html.replace('ROZPOCZNIJ TRENING →','WRÓĆ DO TRENINGU →');
+    if(!html.includes('lux-start-card')||!html.includes('Nowy trening'))return html;
+    return html.replace(/<section class=['"]card lux-start-card['"]>/,function(tag){return tabs(false)+tag;});
+  }
+  function open(){
+    if(!user()||!window.gl90CanStart()){alert('Poczekaj na zakończenie aktualizacji lub logowanie.');return;}
+    if(current||data.draft){alert('Najpierw zakończ rozpoczęty trening z planem.');return;}
+    if(!state())session={user:user(),started:0,items:[],name:'',count:3,rest:120,deadline:0,duration:0,adding:true,kg:'',reps:''};
+    draw();
+  }
+  function plan(){
+    if(active()){open();return;}
+    if(session?.name&&!confirm('Porzucić wpisaną nazwę i wrócić do planów?'))return;
+    clear();window.glWorkoutSetupView();
+  }
+  function presets(s){
+    return '<div class="gl90-caption">Przerwa między seriami</div><div class="gl90-times" role="group" aria-label="Długość przerwy">'+durations.map(function(n){
+      return '<button aria-pressed="'+(s.rest===n)+'" onclick="glFree.time('+n+')">'+clock(n)+'</button>';
+    }).join('')+'</div>';
+  }
+  function countRow(n){
+    return '<div class="gl90-count"><span>Liczba serii</span><div><button aria-label="Odejmij serię" onclick="glFree.step(-1)">−</button><output id="gl90Count">'+n+'</output><button aria-label="Dodaj serię" onclick="glFree.step(1)">+</button></div></div>';
+  }
+  function setup(s){
+    return '<section class="gl90-panel"><div class="gl90-tag">Ćwiczenie '+String(s.items.length+1).padStart(2,'0')+'</div>'+
+      '<label for="gl90Name">Nazwa ćwiczenia</label><input id="gl90Name" autocomplete="off" maxlength="100" placeholder="np. Wyciskanie hantli" value="'+h(s.name)+'" oninput="glFree.input(this)" onkeydown="if(event.key===&quot;Enter&quot;)glFree.add()">'+
+      countRow(s.count)+presets(s)+'<p class="gl90-error" role="alert" id="gl90Error"></p>'+
+      '<button class="gl90-primary" onclick="glFree.add()">'+(s.started?'Dodaj ćwiczenie':'Rozpocznij trening')+' <span>→</span></button>'+
+      (s.started?'<button class="gl90-link" onclick="glFree.cancel()">Wróć do ćwiczenia</button>':'')+'</section>';
+  }
+  function timer(){
+    return '<section class="gl90-clock"><div><span id="gl90Status" role="status">Przerwa</span><b id="gl90Left" role="timer"></b></div><div class="gl90-track"><i id="gl90Bar"></i></div></section>';
+  }
+  function exercise(s){
+    var e=s.items.at(-1),n=e.sets.length,complete=n>=e.goal;
+    return '<section class="gl90-panel"><div class="gl90-tag">Ćwiczenie '+String(s.items.length).padStart(2,'0')+'</div><h2>'+h(e.name)+'</h2>'+
+      '<div class="gl90-progress"><span>'+(complete?'Wykonano wszystkie serie':'Seria '+(n+1)+' z '+e.goal)+'</span><button onclick="glFree.extra()">+ Seria</button></div>'+
+      '<div class="gl90-dots">'+(e.goal>16?'<i class="done" style="flex:'+n+'"></i><i style="flex:'+(e.goal-n)+'"></i>':Array.from({length:e.goal},function(_,i){return '<i class="'+(i<n?'done':i===n?'now':'')+'"></i>';}).join(''))+'</div>'+
+      (!complete?'<div class="gl90-pair"><label>Ciężar (kg)<input id="gl90Kg" inputmode="decimal" maxlength="7" placeholder="Opcjonalnie" value="'+h(s.kg)+'" oninput="glFree.input(this)"></label>'+
+      '<label>Powtórzenia<input id="gl90Reps" inputmode="numeric" maxlength="4" placeholder="Opcjonalnie" value="'+h(s.reps)+'" oninput="glFree.input(this)"></label></div>'+presets(s)+
+      '<p class="gl90-error" role="alert" id="gl90Error"></p><button class="gl90-primary" onclick="glFree.done()">Seria wykonana <span>✓</span></button>':'')+
+      '<button class="'+(complete?'gl90-primary':'gl90-link')+'" onclick="glFree.next()">+ Następne ćwiczenie</button></section>';
+  }
+  function list(s){
+    return '<section class="gl90-log"><div class="gl90-tag">W tej sesji</div>'+s.items.map(function(e,i){
+      return '<details><summary>'+h(e.name)+' <b>'+e.sets.length+' / '+e.goal+'</b></summary>'+
+        e.sets.map(function(v,j){return '<div>Seria '+(j+1)+' · '+h([v.kg?v.kg+' kg':'',v.reps?v.reps+' powt.':''].filter(Boolean).join(' × ')||'Wykonana')+'</div>';}).join('')+
+        (i===s.items.length-1&&e.sets.length?'<button class="gl90-link" onclick="glFree.undo()">Cofnij ostatnią serię</button>':'')+'</details>';
+    }).join('')+'</section>';
+  }
+  function draw(){
+    var s=state();if(!s)return;
+    var html='<main id="gl90Free" class="gl90-free">'+(!s.started?luxHero()+tabs(true):'')+
+      '<header><h1>Trening bez planu</h1>'+(s.started?'<b id="gl90Elapsed"></b>':'')+'</header>'+
+      (!s.started?'<p class="gl90-info"><strong>5 pkt w CRUSH League</strong> za min. 30 minut, 3 różne ćwiczenia i 9 wykonanych serii. Bez siłowni i bonusów. Po zakończeniu zapiszesz tylko podsumowanie.</p>':'')+
+      (s.deadline?timer():'')+(s.adding?setup(s):exercise(s))+
+      (s.started?'<section class="gl90-panel" id="gl90Score">'+progress(summary(s,Date.now()))+'</section>'+list(s)+
+        '<button class="gl90-primary" onclick="glFree.finish()">Zakończ trening</button>'+
+        '<button class="gl90-link" onclick="glFree.discard()">Porzuć bez zapisu</button>':'')+'</main>';
+    render(html+luxBottomNav('workout'));tick();
+    if(s.started&&!interval)interval=setInterval(tick,400);
+  }
+  function tick(){
+    var s=state();if(!s||!s.started)return;
+    var now=Date.now(),elapsed=el('gl90Elapsed');
+    if(elapsed)elapsed.textContent=clock(Math.max(0,Math.floor((now-s.started)/1000)));
+    var score=el('gl90Score'),minute=Math.floor((now-s.started)/60000);
+    if(score&&s.minute!==minute){s.minute=minute;score.innerHTML=progress(summary(s,now));}
+    if(!s.deadline)return;
+    var left=Math.max(0,Math.ceil((s.deadline-now)/1000)),node=el('gl90Left');
+    if(!node)return;
+    node.textContent=clock(left);
+    el('gl90Bar').style.width=Math.min(100,left*100/s.duration)+'%';
+    var label=left?'Przerwa':'Koniec przerwy';
+    if(el('gl90Status').textContent!==label)el('gl90Status').textContent=label;
+    node.parentNode.parentNode.classList.toggle('ready',!left);
+  }
+  function input(node){
+    var s=state();if(!s)return;
+    var field={gl90Name:'name',gl90Kg:'kg',gl90Reps:'reps'}[node.id];
+    if(field)s[field]=node.value;
+    if(el('gl90Error'))el('gl90Error').textContent='';
+  }
+  function step(delta){
+    var s=state();if(!s||!s.adding)return;
+    s.count=Math.max(1,s.count+delta);el('gl90Count').textContent=s.count;
+  }
+  function time(n){
+    var s=state();if(!s||!durations.includes(n))return;
+    s.rest=n;
+    document.querySelectorAll('#gl90Free .gl90-times button').forEach(function(b,i){b.setAttribute('aria-pressed',String(durations[i]===n));});
+    if(!s.adding&&s.deadline>Date.now()){s.deadline+=(n-s.duration)*1000;s.duration=n;tick();}
+  }
+  function add(){
+    var s=state();if(!s||!s.adding||!window.gl90CanStart()||current||data.draft)return;
+    var name=el('gl90Name').value.trim();
+    if(!name){el('gl90Error').textContent='Wpisz nazwę ćwiczenia.';el('gl90Name').focus();return;}
+    if(!s.started){
+      var started=Date.now(),date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(started);
+      var token=window.crypto.randomUUID?.();
+      if(!token){
+        var bytes=window.crypto.getRandomValues(new Uint8Array(16));
+        bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+        token=Array.from(bytes,function(n,i){return ([4,6,8,10].includes(i)?'-':'')+n.toString(16).padStart(2,'0');}).join('');
+      }
+      s.started=started;s.date=date;s.id='free_'+date+'_'+token;
+    }
+    s.items.push({name:name,goal:s.count,sets:[]});s.adding=false;s.kg=s.reps=s.name='';draw();
+  }
+  function done(){
+    var s=state();if(!s||s.adding)return;
+    var e=s.items.at(-1),now=Date.now();if(e.sets.length>=e.goal||now-s.lastTap<600)return;
+    var kg=el('gl90Kg').value.trim(),reps=el('gl90Reps').value.trim();
+    if((kg&&!/^\d{1,4}([.,]\d{1,2})?$/.test(kg))||(reps&&!/^[1-9]\d{0,3}$/.test(reps))){
+      el('gl90Error').textContent='Sprawdź ciężar i liczbę powtórzeń lub zostaw pola puste.';return;
+    }
+    e.sets.push({kg:kg,reps:reps});s.lastTap=now;s.kg=kg;s.reps=reps;s.duration=s.rest;s.deadline=now+s.rest*1000;draw();
+  }
+  function undo(){
+    var s=state(),e=s?.items.at(-1);if(!e?.sets.length)return;
+    var v=e.sets.pop();s.kg=v.kg;s.reps=v.reps;s.lastTap=0;s.deadline=0;s.adding=false;draw();
+  }
+  function extra(){var s=state(),e=s?.items.at(-1);if(!e||s.adding)return;e.goal++;draw();}
+  function next(){var s=state();if(!s?.started)return;s.adding=true;draw();el('gl90Name')?.focus();}
+  function cancel(){var s=state();if(!s?.started)return;s.adding=false;s.name='';draw();}
+  function discard(){
+    var s=state();if(!s?.started)return;
+    if(!confirm('Porzucić trening? Nie będzie wpisu w historii ani punktów.'))return;
+    clear();home();
+  }
+  function finish(){
+    var s=state();if(!s?.started||s.saving)return;
+    var v=summary(s,Date.now());
+    if(!v.setCount)return discard();
+    var eligible=qualifies(v);
+    var message=eligible?'Spełniono warunki 5 pkt. Liga potwierdzi wynik po synchronizacji.':
+      '0 pkt. Minimum to 30 minut, 3 różne ćwiczenia i 9 wykonanych serii.';
+    if(!confirm('Zakończyć trening i zapisać tylko podsumowanie?\n\nCzas '+clock(v.durationSeconds)+' · Różne ćwiczenia '+v.exerciseCount+' · Serie '+v.setCount+'\n'+message+'\n\nCiężary i powtórzenia znikną.'))return;
+    if(state()!==s||current||data.draft||GL_CLOUD_APPLYING||!GL_AUTH_READY){alert('Poczekaj na zakończenie synchronizacji i ponów zapis.');return;}
+    var old=data.freeSessionsV1;
+    if(old!=null&&!Array.isArray(old)){alert('Nieprawidłowa historia. Zapis został wstrzymany.');return;}
+    if(old?.some(function(x){return x.id===v.id;})){alert('To podsumowanie jest już w historii. Nie dodano drugiego wpisu.');return;}
+    s.saving=true;
+    data.freeSessionsV1=[v].concat(old||[]);
+    if(!safeSave()){
+      if(old===undefined)delete data.freeSessionsV1;else data.freeSessionsV1=old;
+      s.saving=false;alert('Nie zapisano podsumowania. Sesja pozostaje otwarta. '+GymLogStorage.saveAdvice(data.storageError));return;
+    }
+    clear();
+    render('<main class="gl90-free"><section class="gl90-panel"><div class="gl90-tag">Trening bez planu</div><h1>Zapisano na telefonie</h1>'+
+      '<p class="gl90-info">'+h(message)+'</p>'+progress(v)+'</section><button class="gl90-primary" onclick="historyView()">Pokaż historię</button></main>'+luxBottomNav('workout'));
+  }
+  document.addEventListener('visibilitychange',tick);
+  window.glFree={clear:clear,active:active,busy:function(){return active()||!!state()?.name||!!el('gl90Free');},decorate:decorate,open:open,plan:plan,
+    add:add,input:input,step:step,time:time,done:done,extra:extra,undo:undo,next:next,cancel:cancel,finish:finish,discard:discard,summary:summary,qualifies:qualifies};
+})();
+
 /* GL76_INSTALL_END */
 /* Local development candidate; not the unrecovered 0.75.16 archive. */
-VERSION="BETA 0.79.9";
+VERSION="BETA 0.79.10";
 
 /* 0.75.7: instant local boot. A network request must not hold the splash or
    replace a cached, resumable workout. No client data is cleared here. */
@@ -25379,6 +25876,7 @@ VERSION="BETA 0.79.9";
       window.GL_PROFILE=cached;
       STORE=glUserStore(sess.user.id);
       data=glNormalizeState(safeLoad());
+      if(window.gl89PrepareStorage)window.gl89PrepareStorage();
       GL_AUTH_READY=true;
       glSetSync('pending','Dane lokalne gotowe — sprawdzam chmurę');
       glApplyProfileTheme();

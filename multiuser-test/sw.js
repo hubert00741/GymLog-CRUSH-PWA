@@ -1,9 +1,9 @@
 /* GymLog CRUSH 0.75.9 — self-contained startup shell.
    The full JS needed to boot is in index.html, preventing a single delayed
    external module from blocking the app. Optional assets never block install. */
-const CACHE='gymlog-crush-multiuser-test-v07911';
-const RELEASE_VERSION='BETA 0.79.11';
-const RELEASE_NOTES=["W propozycji trenera możesz teraz zatwierdzić zamianę ćwiczeń i nową kolejność w jednym kroku.","Przed zapisem sprawdzisz zmiany i rozwiniesz pełną kolejność zestawu.","Eksport dla trenera zawiera też partie mięśniowe i czas przerw. Znajdziesz go również w układzie planu."];
+const CACHE='gymlog-crush-multiuser-test-v0792-20261228';
+const RELEASE_VERSION='BETA 0.79.2';
+const RELEASE_NOTES=["Serwer kończy trening z planem po 30 minutach bezczynności, nawet gdy zamkniesz aplikację. Wymaga zapisanej w chmurze serii. Włącz pauzę, jeśli wrócisz później.","W Historii możesz powtórzyć trening bez planu z zapisanymi ćwiczeniami, seriami i przerwami.","W Statystykach znajdziesz rekordy osobiste wraz z datami i wynikami serii.","Po ostatniej serii zobaczysz podsumowanie. Po zapisie aplikacja sprawdzi punkty w CRUSH League."];
 const SHELL=['./index.html'];
 const OPTIONAL=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png','./header-logo.png','./header-logo-female.png'];
 self.addEventListener('install',event=>{

@@ -1,9 +1,9 @@
 /* GymLog CRUSH 0.75.9 — self-contained startup shell.
    The full JS needed to boot is in index.html, preventing a single delayed
    external module from blocking the app. Optional assets never block install. */
-const CACHE='gymlog-crush-multiuser-test-v0792-20261228';
-const RELEASE_VERSION='BETA 0.79.2';
-const RELEASE_NOTES=["Serwer kończy trening z planem po 30 minutach bezczynności, nawet gdy zamkniesz aplikację. Wymaga zapisanej w chmurze serii. Włącz pauzę, jeśli wrócisz później.","W Historii możesz powtórzyć trening bez planu z zapisanymi ćwiczeniami, seriami i przerwami.","W Statystykach znajdziesz rekordy osobiste wraz z datami i wynikami serii.","Po ostatniej serii zobaczysz podsumowanie. Po zapisie aplikacja sprawdzi punkty w CRUSH League."];
+const CACHE='gymlog-crush-multiuser-test-v0793-20261228c';
+const RELEASE_VERSION='BETA 0.79.3';
+const RELEASE_NOTES=["Na starcie zobaczysz też treningi bez planu. Wliczamy je do liczby treningów i serii z ostatnich 7 dni.","W Historii wybierz filtr „Bez planu” lub otwórz podsumowanie z listy. Starsze treningi pokażą wszystkie zachowane wyniki.","Przed zapisem potwierdzisz zakończenie treningu. Jeśli brakuje serii, zobaczysz ostrzeżenie.","W szczegółach treningu wrócisz do historii z góry ekranu. Powiadomienia o końcu przerwy są krótsze."];
 const SHELL=['./index.html'];
 const OPTIONAL=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png','./header-logo.png','./header-logo-female.png'];
 self.addEventListener('install',event=>{
@@ -76,9 +76,9 @@ self.addEventListener('push',event=>{
   try{data=event.data?event.data.json():{};}catch(e){
     try{data={body:event.data?event.data.text():''};}catch(_e){data={};}
   }
-  const title=data.title||'GymLog CRUSH';
+  const title='GymLog Crush';
   const options={
-    body:data.body||'Przerwa minęła — czas na następną serię.',
+    body:'Przerwa skończona.',
     icon:data.icon||'./icon-192.png',
     badge:data.badge||'./icon-192.png',
     tag:data.tag||'gymlog-rest',

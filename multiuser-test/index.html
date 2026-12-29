@@ -4984,7 +4984,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
     <div class="gl751-redline"></div>
     <div class="gl751-tagline">READY TO TRAIN</div>
   </div>
-  <span class="gl751-version">BETA 0.79.2</span>
+  <span class="gl751-version">BETA 0.79.3</span>
   <span class="gl751-progress"><i></i></span>
   <span class="gl753-powered">Powered by Stephan.os</span>
 </div>
@@ -4995,7 +4995,7 @@ html[data-gl75-theme="neutral"] .gl751-splash{background:radial-gradient(ellipse
 <script id="gl751-splash-manager">
 (function(){
   'use strict';
-  var VERSION='0.79.2';
+  var VERSION='0.79.3';
   var KEY='GYMLOG_CRUSH_LAST_SPLASH_VERSION';
   var splash=document.getElementById('gl751Splash');
   var app=document.getElementById('app');
@@ -5344,6 +5344,12 @@ body .gl90-release li+li{margin-top:12px}body .gl90-release li::marker{color:var
 #app .gl93 input[type=search]{width:100%;font-size:16px;padding:14px;border:1px solid var(--edge);border-radius:14px;background:var(--plate);color:white}
 #app .gl93 #gl93List{display:block;margin-top:16px}
 #app .gl92-details>button{display:block;margin:10px auto 14px;width:calc(100% - 28px);min-height:44px}
+
+#app .gl94-card>button{margin:0;width:100%;min-height:44px}
+#app .gl94-card>p{margin:10px 0 14px;color:#c6c6d0;font-size:14px}
+#app #gl94Summary .gl90-metrics b{font-size:clamp(14px,4vw,18px);font-variant-numeric:tabular-nums}
+#app #gl94Summary .gl84-session-status button[hidden]{display:none!important}
+#app #gl94Summary .gl92-details>button{width:calc(100% - 28px);margin:12px auto!important;background:var(--fill)!important;color:var(--ink)!important}
 
 </style>
 <style id="gl76-launch-css">
@@ -6596,7 +6602,7 @@ body .gl90-release li+li{margin-top:12px}body .gl90-release li::marker{color:var
     amount=Number(String(amount).replace(',','.'));if(!Number.isFinite(amount)||amount<.1||amount>100||Math.abs(Math.round(amount*1000)-amount*1000)>1e-7)throw Error('Skok ciężaru musi wynosić 0,1–100 kg (do trzech miejsc po przecinku).');
     var n=Math.round(((Number(raw)||0)+Number(direction)*amount)*1000)/1000;if(!bodyweight)n=Math.max(0,n);if(Math.abs(n)>800)throw Error('Sprawdź ciężar — przekroczono 800 kg.');return String(n);
   }
-  root.GymLogReliability={profileVersion:profileVersion,entries:entries,undo:undo,step:step,changeWeight:changeWeight,adminNotes:['W Ustawieniach w sekcji Zarządzanie sprawdzisz aktywne i wstrzymane treningi z planem.'],build:'20261228',version:'BETA 0.79.2',notes:["Serwer kończy trening z planem po 30 minutach bezczynności, nawet gdy zamkniesz aplikację. Wymaga zapisanej w chmurze serii. Włącz pauzę, jeśli wrócisz później.","W Historii możesz powtórzyć trening bez planu z zapisanymi ćwiczeniami, seriami i przerwami.","W Statystykach znajdziesz rekordy osobiste wraz z datami i wynikami serii.","Po ostatniej serii zobaczysz podsumowanie. Po zapisie aplikacja sprawdzi punkty w CRUSH League."]};
+  root.GymLogReliability={profileVersion:profileVersion,entries:entries,undo:undo,step:step,changeWeight:changeWeight,adminNotes:[],build:'20261228c',version:'BETA 0.79.3',notes:["Na starcie zobaczysz też treningi bez planu. Wliczamy je do liczby treningów i serii z ostatnich 7 dni.","W Historii wybierz filtr „Bez planu” lub otwórz podsumowanie z listy. Starsze treningi pokażą wszystkie zachowane wyniki.","Przed zapisem potwierdzisz zakończenie treningu. Jeśli brakuje serii, zobaczysz ostrzeżenie.","W szczegółach treningu wrócisz do historii z góry ekranu. Powiadomienia o końcu przerwy są krótsze."]};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -7933,8 +7939,8 @@ function cardioIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="curre
 function settingsIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.8h3l.6 2.1a7.8 7.8 0 0 1 1.6.8l2-.9 2.1 2.1-.9 2a8 8 0 0 1 .8 1.6l2.1.6v3l-2.1.6a8 8 0 0 1-.8 1.6l.9 2-2.1 2.1-2-.9a8 8 0 0 1-1.6.8l-.6 2.1h-3l-.6-2.1a8 8 0 0 1-1.6-.8l-2 .9-2.1-2.1.9-2a8 8 0 0 1-.8-1.6L2.2 13v-3l2.1-.6a8 8 0 0 1 .8-1.6l-.9-2 2.1-2.1 2 .9a8 8 0 0 1 1.6-.8z"/><circle cx="12" cy="11.5" r="3"/></svg>';}
 function freeDetails(s){
   var exercises=Array.isArray(s.exercises)?s.exercises.filter(function(e){return e&&Array.isArray(e.sets)&&e.sets.length;}):[];
-  if(!exercises.length)return '<small>Starszy trening · zapisano tylko podsumowanie.</small>';
-  return '<details class="gl92-details"><summary>Ćwiczenia i serie</summary>'+exercises.map(function(e,i){
+  if(!exercises.length)return '<p class="gl90-info">Starszy trening · zapisano tylko podsumowanie. Ta wersja aplikacji nie zapisywała nazw ćwiczeń, ciężarów ani powtórzeń.</p>';
+  return '<details class="gl92-details" open><summary>Ćwiczenia i serie</summary>'+exercises.map(function(e,i){
     return '<section><h3>'+esc((i+1)+'. '+e.name)+'</h3><span>Serie '+e.sets.length+(Number.isInteger(e.goal)?' / '+e.goal:'')+'</span>'+
       '<ol>'+e.sets.map(function(t){
         var kg=String(t?.kg??'').trim(),reps=String(t?.reps??'').trim(),rest=t?.rest;
@@ -7944,16 +7950,52 @@ function freeDetails(s){
       }).join('')+'</ol></section>';
   }).join('')+'<button type="button" class="secondary" data-session="'+esc(s.id)+'" onclick="glFree.repeat(this.dataset.session)">Powtórz trening</button></details>';
 }
-function inlineFreeHistory(){
-  var rows=api.getData()?.freeSessionsV1;
-  if(!Array.isArray(rows)||!rows.length)return '';
-  return '<section class="gl759-inline-cardio"><div class="gl759-history-subhead"><h2>Trening bez planu</h2><span>'+rows.length+'</span></div>'+
-    rows.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).map(function(s){
-      var sec=Number(s.durationSeconds),eligible=root.glFree?.qualifies(s);
-      return '<article class="gl90-history" data-gl-free="'+esc(s.id)+'"><b>'+esc(s.date)+' · '+Math.floor(sec/60)+' min '+sec%60+' s</b>'+
-        '<small>Różne ćwiczenia '+Number(s.exerciseCount)+' · Serie '+Number(s.setCount)+'</small>'+
-        (eligible?'Spełniono warunki 5 pkt':'0 pkt · minimum 30 min, 3 ćwiczenia i 9 serii')+freeDetails(s)+'</article>';
-    }).join('')+'</section>';
+// Presentation only. Preserve the real index used by plan editing and deletion.
+var FREE_FILTER='__gl_free_sessions_v1__';
+function historyRows(filter){
+  var d=api.getData(),out=[];
+  function append(log,index,free){
+    if(!log||log.testMode)return;
+    if(filter&&filter!=='Wszystkie'&&(free?filter!==FREE_FILTER:filter===FREE_FILTER||log.training!==filter))return;
+    var day=String(log.date||'').trim().replace(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/,function(_,d,m,y){return y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');});
+    out.push({log:log,index:index,free:free,day:day,at:Date.parse(log.finishedAt||log.createdAt)||0});
+  }
+  if(Array.isArray(d.logs))d.logs.forEach((v,i)=>append(v,i,false));
+  if(Array.isArray(d.freeSessionsV1))d.freeSessionsV1.forEach((v,i)=>append(v,i,true));
+  return out.sort((a,b)=>b.day.localeCompare(a.day)||b.at-a.at);
+}
+function freeOption(filter){
+  return api.getData()?.freeSessionsV1?.length?'<option value="'+FREE_FILTER+'"'+(filter===FREE_FILTER?' selected':'')+'>Bez planu</option>':'';
+}
+function displayDate(s){return esc(String(s.date||'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$3.$2.$1'));}
+function duration(s){
+  var sec=Math.floor(Number(s.durationSeconds));
+  if(!Number.isFinite(sec)||sec<0)return '—';
+  return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function freeCard(s){
+  return '<article class="lux-history-card gl94-card" data-gl-free="'+esc(s.id)+'">'+
+    '<div class="lux-history-name">Trening bez planu</div><div class="lux-history-meta">'+displayDate(s)+' · '+duration(s)+'</div>'+
+    '<p>Ćwiczenia · '+num(s.exerciseCount)+'　 Serie · '+num(s.setCount)+'</p>'+
+    '<button type="button" data-session="'+esc(s.id)+'" onclick="GymLogLeague.freeSummary(this.dataset.session)">Podsumowanie</button></article>';
+}
+function freeSummary(id,fromStart){
+  var uid=api.historyAccount(),rows=api.getData()?.freeSessionsV1;
+  if(!uid||!id||!Array.isArray(rows))return;
+  var s=rows.find(w=>w?.id===id);
+  if(!s)return root.historyView('Wszystkie',0);
+  stopRefresh();
+  var back=fromStart?'GymLogLeague.goHome()':'historyView(window._historyCurrentFilter,window._pwaHistoryPage)';
+  var eligible=root.glFree.qualifies(s);
+  var html='<main id="gl94Summary" class="gl90-free"><button type="button" class="gl90-link" onclick="'+back+'">← '+(fromStart?'Start':'Historia')+'</button>'+
+    '<div class="gl90-tag">'+displayDate(s)+'</div><h1>Trening bez planu</h1>'+
+    '<section class="gl90-panel" data-gl-free="'+esc(s.id)+'"><div class="gl90-tag">Podsumowanie</div>'+
+    '<div class="gl90-metrics"><span><b>'+duration(s)+'</b>Czas</span><span><b>'+num(s.exerciseCount)+'</b>Ćwiczenia</span><span><b>'+num(s.setCount)+'</b>Serie</span></div>'+
+    '<p class="gl90-info">'+(eligible?'Spełnione warunki 5 pkt w CRUSH League.':'Do zdobycia 5 pkt potrzeba 30 minut, 3 różnych ćwiczeń i 9 serii.')+'</p></section>'+
+    freeDetails(s)+'</main>';
+  api.render(html+api.nav('history'));
+  var node=document.getElementById('gl94Summary');
+  if(node&&uid===api.historyAccount())showSessionStatus(node);
 }
 function inlineCardioHistory(){
  var d=api.getData(),ss=(Array.isArray(d&&d.cardioSessions)?d.cardioSessions:[]);
@@ -8023,6 +8065,7 @@ function showSessionStatus(app){
       }catch(e){if(active()&&seq===pointsRead)points.textContent='Punktacja chwilowo niedostępna.';}
     }
     panel.ontoggle=function(){if(panel.open&&active())readPoints();};
+    if(free&&app.id==='gl94Summary')panel.open=true;
     check(snapshot);
   });
 }
@@ -8058,7 +8101,7 @@ function install(host){api=host;
     var app=document.getElementById('app');if(!app)return res;
     var list=app.querySelector('.lux-history-list');
     if(list&&!document.getElementById('gl759HistoryCardio')){
-      var holder=document.createElement('div');holder.id='gl759HistoryCardio';holder.innerHTML=inlineFreeHistory()+inlineCardioHistory();
+      var holder=document.createElement('div');holder.id='gl759HistoryCardio';holder.innerHTML=inlineCardioHistory();
       if(holder.firstElementChild)list.insertAdjacentElement('afterend',holder);
     }
     if(list)showSessionStatus(app);
@@ -8089,7 +8132,7 @@ function install(host){api=host;
  // Keep old screens' “Więcej” back links working, now landing at the Start settings section.
  window.luxMoreView=scrollSettings;
 }
-root.GymLogLeague={install:install,settings:settingsPage,activityMenu:activityMenu,view:view,month:function(v){view(v);},refresh:refresh,profile:profile,togglePoints:togglePoints,cardioOpen:cardioOpen,saveCardio:saveCardio,cardioHistory:cardioHistory,deleteCardio:deleteCardio,goHome:goHome};
+root.GymLogLeague={install:install,settings:settingsPage,historyRows:historyRows,freeOption:freeOption,freeCard:freeCard,freeSummary:freeSummary,duration:duration,activityMenu:activityMenu,view:view,month:function(v){view(v);},refresh:refresh,profile:profile,togglePoints:togglePoints,cardioOpen:cardioOpen,saveCardio:saveCardio,cardioHistory:cardioHistory,deleteCardio:deleteCardio,goHome:goHome};
 })(window);
 
 </script>
@@ -8487,8 +8530,6 @@ function home(){
     "<label>Tryb testowy</label><select id='testMode'><option value='NIE'>NIE — zapisz normalnie</option><option value='TAK'>TAK — nie zapisuj historii</option></select>" +
     "<div class='row'><div><label>Data</label><input id='date' value='" + today() + "'></div><div><label>Sen</label><input id='sleep' value='" + esc(lm.sleep || "") + "' placeholder='7h'></div></div>" +
     "<div class='row'><div><label>Waga</label><input id='weight' value='" + esc(lm.weight || "") + "' placeholder='90,6 kg'></div><div><label>Samopoczucie</label><input id='mood' value='" + esc(lm.mood || "") + "' placeholder='1-10'></div></div>" +
-    "<div class='row'><div><label>Paluch chodzenie</label><input id='fw' value='" + esc(lm.footWalk || "") + "' placeholder='0-10'></div><div><label>Paluch wybicie</label><input id='fp' value='" + esc(lm.footPush || "") + "' placeholder='0-10'></div></div>" +
-    "<label>Rehabilitacja stopy</label><textarea id='rehab'>" + esc(lm.rehab || "") + "</textarea>" +
     "<label>Uwagi</label><textarea id='notes' placeholder='brak'></textarea>" +
     "<button onclick='startWorkout()'>Start treningu</button></div>" +
     "<div class='row'><button class='secondary' onclick='historyView()'>Historia</button><button class='secondary' onclick='backupView()'>Backup</button></div>" +
@@ -8508,15 +8549,12 @@ window.startWorkout = function(){
     sleep:document.getElementById("sleep").value,
     weight:document.getElementById("weight").value,
     mood:document.getElementById("mood").value,
-    footWalk:document.getElementById("fw").value,
-    footPush:document.getElementById("fp").value,
-    rehab:document.getElementById("rehab").value,
     notes:document.getElementById("notes").value,
     exercises:ex,
     createdAt:new Date().toISOString()
   };
 
-  data.lastMeta = {sleep:current.sleep,weight:current.weight,mood:current.mood,footWalk:current.footWalk,footPush:current.footPush,rehab:current.rehab};
+  data.lastMeta = {sleep:current.sleep,weight:current.weight,mood:current.mood};
   data.draft = current;
   safeSave();
   idx = 0;
@@ -8681,9 +8719,9 @@ function makeReport(log){
   out += "Sen: " + log.sleep + "\n";
   out += "Waga: " + log.weight + "\n";
   out += "Samopoczucie: " + log.mood + "\n";
-  out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
-  out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
-  out += "Rehabilitacja stopy: " + log.rehab + "\n";
+  if(String(log.footWalk??"").trim())out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
+  if(String(log.footPush??"").trim())out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
+  if(String(log.rehab??"").trim())out += "Rehabilitacja stopy: " + log.rehab + "\n";
   out += "Uwagi: " + (log.notes || "brak") + "\n\n";
   out += "Ćwiczenia + ciężary + powtórzenia:\n";
 
@@ -9387,8 +9425,6 @@ home = function(){
     "<label>Tryb testowy</label><select id='testMode'><option value='NIE'>NIE — zapisz normalnie</option><option value='TAK'>TAK — nie zapisuj historii</option></select>" +
     "<div class='row'><div><label>Data</label><input id='date' value='" + today() + "'></div><div><label>Sen</label><input id='sleep' type='text' inputmode='decimal' pattern='[0-9,.]*' value='" + esc(lm.sleep || "") + "' placeholder='7'></div></div>" +
     "<div class='row'><div><label>Waga</label><input id='weight' type='text' inputmode='decimal' pattern='[0-9,.]*' value='" + esc(lm.weight || "") + "' placeholder='90,3'></div><div><label>Samopoczucie</label><input id='mood' type='text' inputmode='numeric' pattern='[0-9]*' value='" + esc(lm.mood || "") + "' placeholder='1-10'></div></div>" +
-    "<div class='row'><div><label>Paluch chodzenie</label><input id='fw' type='text' inputmode='numeric' pattern='[0-9]*' value='" + esc(lm.footWalk || "") + "' placeholder='0-10'></div><div><label>Paluch wybicie</label><input id='fp' type='text' inputmode='numeric' pattern='[0-9]*' value='" + esc(lm.footPush || "") + "' placeholder='0-10'></div></div>" +
-    "<label>Rehabilitacja stopy</label><textarea id='rehab'>" + esc(lm.rehab || "") + "</textarea>" +
     "<label>Uwagi</label><textarea id='notes' placeholder='brak'></textarea>" +
     "<button onclick='startWorkout()'>Start treningu</button></div>" +
     "<div class='row'><button class='secondary' onclick='historyView()'>Historia</button><button class='secondary' onclick='backupView()'>Backup</button></div>" +
@@ -9562,9 +9598,9 @@ makeReport = function(log){
   out += "Sen: " + log.sleep + "\n";
   out += "Waga: " + log.weight + "\n";
   out += "Samopoczucie: " + log.mood + "\n";
-  out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
-  out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
-  out += "Rehabilitacja stopy: " + log.rehab + "\n";
+  if(String(log.footWalk??"").trim())out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
+  if(String(log.footPush??"").trim())out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
+  if(String(log.rehab??"").trim())out += "Rehabilitacja stopy: " + log.rehab + "\n";
   out += "Uwagi: " + (log.notes || "brak") + "\n\n";
   out += "Ćwiczenia + ciężary + powtórzenia:\n";
 
@@ -10093,9 +10129,9 @@ makeReport = function(log){
   out += "Sen: " + log.sleep + "\n";
   out += "Waga: " + log.weight + "\n";
   out += "Samopoczucie: " + log.mood + "\n";
-  out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
-  out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
-  out += "Rehabilitacja stopy: " + log.rehab + "\n";
+  if(String(log.footWalk??"").trim())out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
+  if(String(log.footPush??"").trim())out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
+  if(String(log.rehab??"").trim())out += "Rehabilitacja stopy: " + log.rehab + "\n";
   out += "Uwagi: " + (log.notes || "brak") + "\n\n";
   out += "Ćwiczenia + ciężary + powtórzenia:\n";
 
@@ -10277,8 +10313,6 @@ home = function(){
     "<label>Tryb testowy</label><select id='testMode'><option value='NIE'>NIE — zapisz normalnie</option><option value='TAK'>TAK — nie zapisuj historii</option></select>" +
     "<div class='row'><div><label>Data</label><input id='date' value='" + today() + "'></div><div><label>Sen</label><input id='sleep' type='text' inputmode='decimal' pattern='[0-9,.]*' value='" + esc(lm.sleep || "") + "' placeholder='7'></div></div>" +
     "<div class='row'><div><label>Waga</label><input id='weight' type='text' inputmode='decimal' pattern='[0-9,.]*' value='" + esc(lm.weight || "") + "' placeholder='90,3'></div><div><label>Samopoczucie</label><input id='mood' type='text' inputmode='numeric' pattern='[0-9]*' value='" + esc(lm.mood || "") + "' placeholder='1-10'></div></div>" +
-    "<div class='row'><div><label>Paluch chodzenie</label><input id='fw' type='text' inputmode='numeric' pattern='[0-9]*' value='" + esc(lm.footWalk || "") + "' placeholder='0-10'></div><div><label>Paluch wybicie</label><input id='fp' type='text' inputmode='numeric' pattern='[0-9]*' value='" + esc(lm.footPush || "") + "' placeholder='0-10'></div></div>" +
-    "<label>Rehabilitacja stopy</label><textarea id='rehab'>" + esc(lm.rehab || "") + "</textarea>" +
     "<label>Uwagi</label><textarea id='notes' placeholder='brak'></textarea>" +
     "<button onclick='startWorkout()'>Start treningu</button></div>" +
     "<div class='row'><button class='secondary' onclick='historyView()'>Historia</button><button class='secondary' onclick='backupView()'>Backup</button></div>" +
@@ -10302,15 +10336,12 @@ window.startWorkout = function(){
     sleep:document.getElementById("sleep").value,
     weight:document.getElementById("weight").value,
     mood:document.getElementById("mood").value,
-    footWalk:document.getElementById("fw").value,
-    footPush:document.getElementById("fp").value,
-    rehab:document.getElementById("rehab").value,
     notes:document.getElementById("notes").value,
     exercises:clonePlanForGymV31(tr, gym),
     createdAt:new Date().toISOString()
   };
 
-  data.lastMeta = {sleep:current.sleep,weight:current.weight,mood:current.mood,footWalk:current.footWalk,footPush:current.footPush,rehab:current.rehab,gym:gym};
+  data.lastMeta = {sleep:current.sleep,weight:current.weight,mood:current.mood,gym:gym};
   if(gym !== "Wyjazd") data.gymDefaults[tr] = gym;
 
   data.draft = current;
@@ -10529,9 +10560,9 @@ makeReport = function(log){
   out += "Sen: " + log.sleep + "\n";
   out += "Waga: " + log.weight + "\n";
   out += "Samopoczucie: " + log.mood + "\n";
-  out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
-  out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
-  out += "Rehabilitacja stopy: " + log.rehab + "\n";
+  if(String(log.footWalk??"").trim())out += "Trzeszczka/paluch przy chodzeniu 0-10: " + log.footWalk + "\n";
+  if(String(log.footPush??"").trim())out += "Trzeszczka/paluch przy wybiciu 0-10: " + log.footPush + "\n";
+  if(String(log.rehab??"").trim())out += "Rehabilitacja stopy: " + log.rehab + "\n";
   out += "Uwagi: " + (log.notes || "brak") + "\n\n";
   out += "Ćwiczenia + ciężary + powtórzenia:\n";
 
@@ -10699,7 +10730,7 @@ window.makeReport = makeReport;
 
 
 /* ===== PWA migration layer ===== */
-VERSION="BETA 0.79.2";
+VERSION="BETA 0.79.3";
 
 /* Scriptable patches are not executed in the PWA. */
 runInstalledAppUpdates = function(){};
@@ -10882,11 +10913,11 @@ window.historyDetailsView = function(i,filter){
   });
   var report="";try{report=makeReport(l);}catch(e){report=JSON.stringify(l,null,2);}window._pwaDetailReport=report;
   render(
-    "<h1>Szczegóły treningu</h1><button class='secondary topMenu' onclick='historyView(\""+esc(filter||window._historyCurrentFilter||"Wszystkie")+"\",window._pwaHistoryPage||0)'>← Historia</button>"+
+    "<button class='secondary topMenu' onclick='historyView(\""+esc(filter||window._historyCurrentFilter||"Wszystkie")+"\",window._pwaHistoryPage||0)'>← Historia</button><h1>Szczegóły treningu</h1>"+
     "<div class='card'><h2>"+esc(l.date)+" — "+esc(l.training)+"</h2><div class='small'>"+esc(getLogGymV31(l))+"</div>"+
     "<div class='metricGrid'><div><span>Sen</span><b>"+esc(l.sleep||"—")+"</b></div><div><span>Waga</span><b>"+esc(l.weight||"—")+"</b></div><div><span>Samopoczucie</span><b>"+esc(l.mood||"—")+"</b></div><div><span>Serie robocze</span><b>"+realWorkingSetsCount(l)+"</b></div></div>"+
-    "<div class='box' style='margin-top:10px'>Paluch chodzenie/wybicie: "+esc(l.footWalk||"—")+" / "+esc(l.footPush||"—")+"\\nRehabilitacja: "+esc(l.rehab||"—")+"\\nUwagi: "+esc(l.notes||"brak")+"</div>"+
-    "<div class='volumeWrap'>"+chips+"</div><button onclick='window.copyText(window._pwaDetailReport)'>Kopiuj pełny raport</button></div>"+exercises
+    "<div class='box' style='margin-top:10px'>"+(String(l.footWalk??"").trim()||String(l.footPush??"").trim()?"Paluch chodzenie/wybicie: "+esc(l.footWalk??"—")+" / "+esc(l.footPush??"—")+"<br>":"")+(l.rehab?"Rehabilitacja: "+esc(l.rehab)+"<br>":"")+"Uwagi: "+esc(l.notes||"brak")+"</div>"+
+    "<div class='volumeWrap'>"+chips+"</div><button onclick='window.copyText(window._pwaDetailReport)'>Kopiuj pełny raport</button></div>"+exercises+luxBottomNav("history")
   );
 };
 
@@ -11577,9 +11608,6 @@ home = function(){
         luxFormRow("moon","yellow","Sen","<input id='sleep' type='text' inputmode='decimal' pattern='[0-9,.]*' value='"+esc(lm.sleep||"")+"' placeholder='7'>")+
         luxFormRow("scale","gray","Waga","<input id='weight' type='text' inputmode='decimal' pattern='[0-9,.]*' value='"+esc(lm.weight||"")+"' placeholder='90,3'>")+
         luxFormRow("mood","green","Samopoczucie","<input id='mood' type='text' inputmode='numeric' pattern='[0-9]*' value='"+esc(lm.mood||"")+"' placeholder='1-10'>")+
-        luxFormRow("foot","green","Paluch chodzenie","<input id='fw' type='text' inputmode='numeric' pattern='[0-9]*' value='"+esc(lm.footWalk||"")+"' placeholder='0-10'>")+
-        luxFormRow("foot","green","Paluch wybicie","<input id='fp' type='text' inputmode='numeric' pattern='[0-9]*' value='"+esc(lm.footPush||"")+"' placeholder='0-10'>")+
-        luxFormRow("rehab","yellow","Rehabilitacja stopy","<input id='rehab' value='"+esc(lm.rehab||"")+"' placeholder='Nie'>")+
         luxFormRow("note","gray","Uwagi","<textarea id='notes' placeholder='Dodaj notatkę...'></textarea>")+
       "</div>"+
       "<div class='lux-hint'>Wybierz miejsce treningu. Wyniki maszyn są przypisane do siłowni.</div>"+
@@ -11649,18 +11677,20 @@ window.historyView=function(filter,page){
   window._historyCurrentFilter=filter;
   var all=["Wszystkie"];getPlanOrder().forEach(function(name){if(all.indexOf(name)<0)all.push(name);});(data.logs||[]).forEach(function(l){if(l.training&&all.indexOf(l.training)<0)all.push(l.training);});
   var opts="";all.forEach(function(name){opts+="<option value='"+esc(name)+"'"+selected(filter,name)+">"+esc(name)+"</option>";});
-  var matches=[];(data.logs||[]).forEach(function(l,i){if(filter==="Wszystkie"||l.training===filter)matches.push({log:l,index:i});});
+  opts+=window.GymLogLeague.freeOption(filter);
+    var matches=window.GymLogLeague.historyRows(filter);
   var per=4,totalPages=Math.max(1,Math.ceil(matches.length/per));page=Math.max(0,Math.min(page,totalPages-1));window._pwaHistoryPage=page;var visible=matches.slice(page*per,page*per+per);
   var avgW=luxAvg("weight"),avgS=luxAvg("sleep");
   var html="<div class='lux-history-head'><h1>Historia</h1><select class='lux-filter' id='historyFilter' onchange='historyView(this.value,0)'>"+opts+"</select></div>"+
-    "<div class='lux-summary-grid'><div class='lux-summary-tile'><div class='lux-summary-label'>Treningi</div><div class='lux-summary-value'>"+(data.logs||[]).length+"</div><div class='lux-summary-sub'>Wszystkie</div></div>"+
+    "<div class='lux-summary-grid'><div class='lux-summary-tile'><div class='lux-summary-label'>Treningi</div><div class='lux-summary-value'>"+matches.length+"</div><div class='lux-summary-sub'>"+esc(filter==='__gl_free_sessions_v1__'?'Bez planu':filter)+"</div></div>"+
     "<div class='lux-summary-tile'><div class='lux-summary-label'>Śr. waga</div><div class='lux-summary-value'>"+luxFmt(avgW,1)+" kg</div><div class='lux-summary-sub'>z zapisanych</div></div>"+
     "<div class='lux-summary-tile'><div class='lux-summary-label'>Śr. sen</div><div class='lux-summary-value'>"+luxFmt(avgS,1)+" h</div><div class='lux-summary-sub'>z zapisanych</div></div></div>"+
     "<div class='lux-kicker' style='margin:4px 1px 10px'>OSTATNIE TRENINGI</div><div class='lux-history-list'>";
   visible.forEach(function(item){
+      if(item.free){html+=window.GymLogLeague.freeCard(item.log);return;}
     var l=item.log,i=item.index,gym=getLogGymV31(l),real=0;try{real=realWorkingSetsCount(l)||0;}catch(e){}
     html+="<article class='lux-history-card' data-gl-log='"+i+"'><div class='lux-history-main'><div class='lux-history-icon'>II</div><div><div class='lux-history-name'>"+esc(l.training)+"</div><div class='lux-history-meta'>"+esc(gym)+" • "+esc(l.date)+"</div></div></div>"+
-      "<div class='lux-history-stats'><span>⚖ "+esc(l.weight||"—")+" kg</span><span>☾ "+esc(l.sleep||"—")+" h</span><span>Serie: "+real+"</span><span>Paluch: "+esc(l.footWalk||"—")+" / "+esc(l.footPush||"—")+"</span></div>"+
+      "<div class='lux-history-stats'><span>⚖ "+esc(l.weight||"—")+" kg</span><span>☾ "+esc(l.sleep||"—")+" h</span><span>Serie: "+real+"</span>"+(String(l.footWalk??"").trim()||String(l.footPush??"").trim()?"<span>Paluch: "+esc(l.footWalk??"—")+" / "+esc(l.footPush??"—")+"</span>":"")+"</div>"+
       "<div class='lux-history-actions'><button onclick='historyDetailsView("+i+",\""+esc(filter)+"\")'>Szczegóły</button><button class='secondary' onclick='editHistory("+i+")'>Edytuj</button><button class='danger' onclick='deleteHistory("+i+")'>Usuń</button></div></article>";
   });
   if(!matches.length)html+="<div class='card small'>Brak treningów dla tego filtra.</div>";
@@ -12827,8 +12857,8 @@ home=window.home;
 window.glManagedStartWorkout=function(){
   var tr=document.getElementById("tr");if(!tr){alert("Brak planu treningowego.");return;}
   var plan=tr.value,ex=glManagedExercises(plan);if(!ex.length){alert("Ten plan nie ma ćwiczeń.");return;}
-  current={date:glDateStorage(document.getElementById("date").value||today()),training:plan,gym:"CityFit",testMode:false,sleep:(document.getElementById("sleep").value||""),weight:(document.getElementById("weight")?document.getElementById("weight").value:""),mood:(document.getElementById("mood").value||""),footWalk:"",footPush:"",rehab:"",notes:(document.getElementById("notes").value||""),exercises:ex,createdAt:new Date().toISOString()};
-  data.lastMeta={sleep:current.sleep,weight:current.weight,mood:current.mood,footWalk:"",footPush:"",rehab:"",gym:"CityFit"};data.draft=current;safeSave();idx=0;exercise();
+  current={date:glDateStorage(document.getElementById("date").value||today()),training:plan,gym:"CityFit",testMode:false,sleep:(document.getElementById("sleep").value||""),weight:(document.getElementById("weight")?document.getElementById("weight").value:""),mood:(document.getElementById("mood").value||""),notes:(document.getElementById("notes").value||""),exercises:ex,createdAt:new Date().toISOString()};
+  data.lastMeta={sleep:current.sleep,weight:current.weight,mood:current.mood,gym:"CityFit"};data.draft=current;safeSave();idx=0;exercise();
 };
 
 /* Managed active workout: range plan + previous load per set. */
@@ -13151,7 +13181,7 @@ window.glManagedHistoryDetails=function(i,filter,page){
   });
   var map=(glFlags().muscleMap!==false&&window.muscleVisualHtml)?window.muscleVisualHtml(l):"";
   render(
-    "<h1>Szczegóły treningu</h1><button class='secondary topMenu' onclick='historyView(\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>← Historia</button>"+
+    "<button class='secondary topMenu' onclick='historyView(\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>← Historia</button><h1>Szczegóły treningu</h1>"+
     "<div class='card'><h2>"+esc(l.date||"")+" — "+esc(l.training||"")+"</h2>"+
     "<div class='metricGrid'><div><span>Sen</span><b>"+esc(l.sleep||"—")+"</b></div><div><span>Waga</span><b>"+esc(l.weight||"—")+"</b></div><div><span>Samopoczucie</span><b>"+esc(l.mood||"—")+"</b></div><div><span>Serie robocze</span><b>"+(function(){try{return realWorkingSetsCount(l)}catch(e){return "—"}})()+"</b></div></div>"+
     "<div class='box' style='margin-top:10px'>Uwagi: "+esc(l.notes||"brak")+"</div>"+
@@ -15583,14 +15613,16 @@ function gl085DateMs(value){
 }
 function gl085Recent7Days(){
   var now=gl085DateMs(today()),min=now-(6*86400000);
-  return (data.logs||[]).filter(function(l){
-    var t=gl085DateMs(l&&l.date);
+  return window.GymLogLeague.historyRows().filter(function(row){
+    var t=gl085DateMs(row.day);
     return isFinite(t)&&t>=min&&t<=now+86399999;
   });
 }
 function gl085WorkingSets7Days(){
   var n=0;
-  gl085Recent7Days().forEach(function(l){
+  gl085Recent7Days().forEach(function(row){
+    var l=row.log;
+    if(row.free){n+=Number(l.setCount)||0;return;}
     try{n+=Number(realWorkingSetsCount(l)||0);}catch(e){}
   });
   return n;
@@ -15734,7 +15766,7 @@ window.home=function(){
         "<div class='gl085-week-card'><div><span>Serie robocze / 7 dni</span><b>"+gl085WorkingSets7Days()+"</b></div><div class='gl085-week-icon'>II</div></div>"+
       "</div>"+
 
-      "<div class='gl085-section-head'><h2>Ostatnie treningi</h2><button class='gl085-text-btn' onclick='historyView()'>Zobacz wszystkie →</button></div>"+
+      "<div class='gl085-section-head'><h2>Ostatnie treningi</h2><button class='gl085-text-btn' onclick='historyView(\"Wszystkie\",0)'>Zobacz wszystkie →</button></div>"+
       gl085RecentHtml()+
       "<div id='pwa-version'>"+esc(VERSION)+"</div>"+
     "</div>"+luxBottomNav("start");
@@ -15785,17 +15817,19 @@ glAdminApi=async function(payload){
 
 /* Recent workouts: only workout name, date and duration. */
 gl085RecentHtml=function(){
-  var logs=(data.logs||[]).slice(0,3);
+  var logs=window.GymLogLeague.historyRows().slice(0,3);
   if(!logs.length)return "<div class='gl085-empty'>Po pierwszym zakończonym treningu pojawi się tutaj historia aktywności.</div>";
   var html="<div class='gl086-recent-list'>";
-  logs.forEach(function(l,i){
+  logs.forEach(function(row){
+    var l=row.log,i=row.index;
     if(!l)return;
     var date="",dur="";
     try{date=glDateDisplay(l.date||"");}catch(e){date=String(l.date||"");}
-    try{dur=gl085Duration(l)||"";}catch(e){}
-    html+="<button class='gl086-recent' onclick='historyDetailsView("+i+",\"Wszystkie\")'>"+
+    try{dur=row.free?window.GymLogLeague.duration(l):gl085Duration(l)||"";}catch(e){}
+    var action=row.free?"data-session=\""+window.GymLogTraining.escape(l.id)+"\" onclick=\"GymLogLeague.freeSummary(this.dataset.session,true)\"":"onclick=\'historyDetailsView("+i+",\"Wszystkie\")\'";
+    html+="<button class=\'gl086-recent\' "+action+">"+
       "<span class='gl086-recent-inner'>"+
-        "<span class='gl086-recent-name'>"+esc(l.training||"Trening")+"</span>"+
+        "<span class='gl086-recent-name'>"+esc(row.free?"Trening bez planu":l.training||"Trening")+"</span>"+
         "<span class='gl086-recent-right'><span class='gl086-recent-date'>"+esc(date||"—")+"</span>"+
         "<span class='gl086-recent-time'>"+esc(dur||"—")+"</span></span>"+
       "</span></button>";
@@ -15859,7 +15893,7 @@ window.home=function(){
         "<div class='gl085-week-card'><div><span>Serie robocze / 7 dni</span><b>"+gl085WorkingSets7Days()+"</b></div><div class='gl085-week-icon'>II</div></div>"+
       "</div>"+
 
-      "<div class='gl085-section-head'><h2>Ostatnie treningi</h2><button class='gl085-text-btn' onclick='historyView()'>Zobacz wszystkie →</button></div>"+
+      "<div class='gl085-section-head'><h2>Ostatnie treningi</h2><button class='gl085-text-btn' onclick='historyView(\"Wszystkie\",0)'>Zobacz wszystkie →</button></div>"+
       gl085RecentHtml()+
       "<div id='pwa-version'>"+esc(VERSION)+"</div>"+
     "</div>"+luxBottomNav("start");
@@ -16165,19 +16199,21 @@ window.gl097DeleteDraftFromStart=function(){
     glManagedPlanNames().forEach(function(n){if(all.indexOf(n)<0)all.push(n);});
     (data.logs||[]).forEach(function(l){if(l.training&&all.indexOf(l.training)<0)all.push(l.training);});
     var opts="";all.forEach(function(n){opts+="<option value='"+esc(n)+"'"+selected(filter,n)+">"+esc(n)+"</option>";});
-    var matches=[];(data.logs||[]).forEach(function(l,i){if(filter==="Wszystkie"||l.training===filter)matches.push({log:l,index:i});});
+    opts+=window.GymLogLeague.freeOption(filter);
+    var matches=window.GymLogLeague.historyRows(filter);
     var per=4,total=Math.max(1,Math.ceil(matches.length/per));
     page=Math.max(0,Math.min(Number(page||0),total-1));window._pwaHistoryPage=page;
     var visible=matches.slice(page*per,page*per+per);
     var avgW=luxAvg("weight"),avgS=luxAvg("sleep");
     var html="<div class='lux-history-head'><h1>Historia</h1><select class='lux-filter' onchange='historyView(this.value,0)'>"+opts+"</select></div>"+
       "<div class='lux-summary-grid'>"+
-        "<div class='lux-summary-tile'><div class='lux-summary-label'>Treningi</div><div class='lux-summary-value'>"+matches.length+"</div><div class='lux-summary-sub'>Wszystkie</div></div>"+
+        "<div class='lux-summary-tile'><div class='lux-summary-label'>Treningi</div><div class='lux-summary-value'>"+matches.length+"</div><div class='lux-summary-sub'>"+esc(filter==='__gl_free_sessions_v1__'?'Bez planu':filter)+"</div></div>"+
         "<div class='lux-summary-tile'><div class='lux-summary-label'>Śr. waga</div><div class='lux-summary-value'>"+(avgW!=null?luxFmt(avgW,1)+"<span style=\"font-size:.72em\"> kg</span>":"—")+"</div><div class='lux-summary-sub'>z zapisanych</div></div>"+
         "<div class='lux-summary-tile'><div class='lux-summary-label'>Śr. sen</div><div class='lux-summary-value'>"+(avgS!=null?luxFmt(avgS,1)+"<span style=\"font-size:.72em\"> h</span>":"—")+"</div><div class='lux-summary-sub'>z zapisanych</div></div>"+
       "</div>"+
       "<div class='lux-kicker' style='margin:4px 1px 10px'>OSTATNIE TRENINGI</div><div class='lux-history-list'>";
     visible.forEach(function(x){
+      if(x.free){html+=window.GymLogLeague.freeCard(x.log);return;}
       var l=x.log,real=0;try{real=realWorkingSetsCount(l)||0;}catch(e){}
       var gym=getLogGymV31(l),dur=gl0698DurationText(l.duration||l.time||l.durationText||"");
       html+="<article class='lux-history-card gl0698-history-card' data-gl-log='"+x.index+"'><div class='lux-history-head'>"+
@@ -16212,7 +16248,7 @@ window.gl097DeleteDraftFromStart=function(){
     var notes=String(l.notes||"").trim()?("<div class='gl0698-notes'><b>Uwagi:</b><br>"+gl0698EscBr(l.notes)+"</div>"):"";
     var map=(glFlags().muscleMap!==false&&window.muscleVisualHtml)?window.muscleVisualHtml(l):"";
     render(
-      "<h1>Szczegóły treningu</h1><button class='secondary topMenu mu-user-back' onclick='historyView(\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>← Historia</button>"+
+      "<button class='secondary topMenu mu-user-back' onclick='historyView(\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>← Historia</button><h1>Szczegóły treningu</h1>"+
       "<div class='card'><div class='gl0698-detail-head'><div><h2>"+esc(l.training||"")+"</h2><div class='gl0698-detail-sub'>"+esc(l.date||"")+(gym?" • "+esc(gym):"")+(dur!=="—"?" • "+esc(dur):"")+"</div></div></div>"+
       gl0698MetricsHtml(l)+notes+
       "<div class='gl0698-detail-actions'><button class='secondary' onclick='glManagedEditWorkout("+i+",\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>Edytuj trening</button><button class='danger' onclick='glManagedDeleteWorkout("+i+",\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>Usuń trening</button></div></div>"+
@@ -16319,8 +16355,8 @@ window.gl097DeleteDraftFromStart=function(){
     var map=(glFlags().muscleMap!==false&&window.muscleVisualHtml)?window.muscleVisualHtml(l):"";
 
     render(
-      "<h1>Szczegóły treningu</h1>"+
       "<button class='secondary topMenu mu-user-back' onclick='historyView(\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>← Historia</button>"+
+      "<h1>Szczegóły treningu</h1>"+
       "<div class='card'><h2>"+esc(l.training||"")+"</h2>"+
         "<div class='gl0698-detail-sub'>"+esc(l.date||"")+(gym?" • "+esc(gym):"")+(duration&&duration!=="—"?" • "+esc(duration):"")+"</div>"+
         "<div class='metricGrid'>"+
@@ -16525,8 +16561,8 @@ window.gl097DeleteDraftFromStart=function(){
     var map=(glFlags().muscleMap!==false&&window.muscleVisualHtml)?window.muscleVisualHtml(l):"";
 
     render(
-      "<h1>Szczegóły treningu</h1>"+
       "<button class='secondary topMenu mu-user-back' onclick='historyView(\""+esc(filter||"Wszystkie")+"\","+Number(page||0)+")'>← Historia</button>"+
+      "<h1>Szczegóły treningu</h1>"+
       "<div class='card'><h2>"+esc(l.training||"")+"</h2>"+
         "<div class='gl0698-detail-sub'>"+esc(l.date||"")+(gym?" • "+esc(gym):"")+(duration&&duration!=="—"?" • "+esc(duration):"")+"</div>"+
         "<div class='metricGrid'>"+
@@ -19851,7 +19887,7 @@ if(typeof window.glAdminExportWorkout==="function"){
    0.71.9 — FINAL BUILD VERSION + HEADER CLEANUP
    ====================================================================== */
 (function(){
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 
   function gl119RoleLabel(){
     var p=window.GL_PROFILE||{};
@@ -19897,7 +19933,7 @@ if(typeof window.glAdminExportWorkout==="function"){
 
   var gl119BaseHome=window.home;
   window.home=home=function(){
-    VERSION="BETA 0.79.2";
+    VERSION="BETA 0.79.3";
     var r=gl119BaseHome.apply(this,arguments);
     requestAnimationFrame(function(){
       requestAnimationFrame(gl119FixStartHeader);
@@ -20037,7 +20073,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   /* Keep the final runtime version stable. */
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -20331,7 +20367,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return r;
   };
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -20634,7 +20670,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl122IsImpersonating=gl122IsImpersonating;
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -20708,7 +20744,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   });
 
   window.gl123ApplyPortrait=gl123ApplyPortrait;
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -20953,7 +20989,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return r;
   };
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -21086,7 +21122,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     try{glScheduleAuthRetry(400);}catch(e){}
   });
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -21249,7 +21285,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return gl126BaseDownload.call(this,log,logs,index,profile);
   };
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -22515,7 +22551,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   window.gl113OwnerPlanEditor=gl127OwnerPlanEditor;
   window.gl114OwnerPlanEditor=gl127OwnerPlanEditor;
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -22658,7 +22694,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl128ApplyOwnerPlanLast=gl128ApplyOwnerPlanLast;
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -22690,7 +22726,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   };
 
   window.gl129RemoveOwnerDuplicateLast=gl129RemoveOwnerDuplicateLast;
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -23100,7 +23136,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   /* The structured 0.72.7 code importer already calls glPlanTextToConfig,
      so it automatically receives first-class warmups after this override. */
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -23394,7 +23430,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     }
   };
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -23505,7 +23541,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     return list;
   };
 
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -23607,7 +23643,7 @@ if(typeof window.glAdminExportWorkout==="function"){
   // Diagnostic helpers: no persistent state and no backend writes.
   window.gl133RepositionBottomNav=gl133OnResume;
   window.gl133PortalBottomNav=gl133PortalNav;
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -23877,7 +23913,7 @@ if(typeof window.glAdminExportWorkout==="function"){
     }
     return saveSubBase.apply(this,arguments);
   };
-  VERSION="BETA 0.79.2";
+  VERSION="BETA 0.79.3";
 })();
 
 
@@ -25360,24 +25396,26 @@ clonePlanForGymV31=function(plan,gym){
   function planned(e){return M.parse(e.plan||'').series;}
   function exerciseProgress(e){
     var source=e.substituteOriginal||e,slots=planned(source);
+    var warm=slots.filter(function(s){return s.type==="warmup";}).length;
     var goal=slots.filter(function(s){return s.type==='work';}).length;
     if(!slots.length){
       var targets=source.managedWorkTargets||source.workTargets;
-      var warm=(source.managedWarmupTargets||source.warmupTargets||[]).length;
+      warm=(source.managedWarmupTargets||source.warmupTargets||[]).length;
       goal=Number(targets?.length||source.managedWorkSets||source.ownerSets||Math.max(0,(source.managedSets||0)-warm))||0;
     }
-    var sets=Array.isArray(e.sets)?e.sets:[],done=0,skipped=false;
+    var sets=Array.isArray(e.sets)?e.sets:[],done=0,warmed=0,skipped=false;
     sets.forEach(function(s){
       if(!s)return;
       var status=String(s.s||s.status||s.type||'');
       if(s.skipped||/pomi[ńn]/i.test(status)){skipped=true;return;}
-      if(/rozgrzew|warmup/i.test(status)||/rozgrzew/i.test(s.line||''))return;
-      if(String(s.r??s.reps??s.line??'').trim())done++;
+      if(!String(s.r??s.reps??s.line??'').trim())return;
+      if(/rozgrzew|warm.?up/i.test(status)||/rozgrzew|warm.?up/i.test(s.line||'')){warmed++;return;}
+      done++;
     });
     var remaining=Math.max(0,goal-done);
     var complete=goal>0?remaining===0:done>0;
     var state=skipped?'skipped':complete?'complete':e.deferredInWorkout?'later':'open';
-    return {goal:goal,done:done,remaining:remaining,state:state};
+    return {goal:goal,done:done,remaining:remaining,missedWarmup:warmed<warm,state:state};
   }
   function remainingSets(w){
     var pending=[];
@@ -25497,13 +25535,13 @@ clonePlanForGymV31=function(plan,gym){
   window.gl85AutoAdvance=function(){
     if(!current||current.pauseV1||data.storageError)return false;
     if(!current.flexibleExerciseOrder){
-      // Reaching the final set opens review. Only the athlete can confirm an early finish.
+      // The last set opens the exercise list without finishing the workout.
       if(idx!==current.exercises.length-1||exerciseProgress(current.exercises[idx]).state!=='complete')return false;
-      showOverview(true);return true;
+      showOverview();return true;
     }
     var next=nextAvailable(idx);
     if(next>=0)jumpTo(next,false);
-    else showOverview(true);
+    else showOverview();
     return true;
   };
   function pushTarget(){
@@ -25581,7 +25619,7 @@ clonePlanForGymV31=function(plan,gym){
       if(!safeSave()||localStorage.getItem(STORE)!==JSON.stringify(data)){
         current=before;data.draft=oldDraft;idx=oldIndex;throw Error('Nie zapisano zmiany. Spróbuj ponownie.');
       }
-      if(defer&&index===oldIndex){bindWorkoutView();showOverview(false);}else exercise();
+      if(defer&&index===oldIndex){bindWorkoutView();showOverview();}else exercise();
     }catch(e){error(e);}
   }
   window.gl85Jump=function(i){jumpTo(i,false);};
@@ -25596,30 +25634,40 @@ clonePlanForGymV31=function(plan,gym){
     if(p.remaining && p.state!=='skipped')count+=' · pozostało: '+p.remaining;
     return '<button type="button" class="gl85-ex-row secondary" data-state="'+p.state+'" onclick="gl85Jump('+i+')"><span><b>'+h(e.name)+'</b><small>'+h(count)+'</small></span><span>'+badge+' ›</span></button>';
   }
-  function showOverview(finishing){
+  function showOverview(){
     if(!current)return home();
     if(!ready())return;
     if(current.pauseV1)return pausedView();
     bindWorkoutView();
-    var pending=[],skips=[],done=0,total=0,rows='';
+    var done=0,total=0,rows='';
     current.exercises.forEach(function(e,i){
       var p=exerciseProgress(e),row=progressRow(e,i,p);
       rows+=row;done+=Math.min(p.done,p.goal);total+=p.goal;
-      if(p.state==='skipped')skips.push(row);
-      else if(p.state!=='complete')pending.push(row);
     });
     var summary=total?'Planowane serie robocze: '+done+' z '+total+' wykonanych.':'Trening bez określonej liczby serii roboczych.';
-    var review=finishing?'<section class="gl92-checkout"><b>Trening nadal trwa</b>'+
-      (pending.length?'<p>Niedokończone ćwiczenia: '+pending.length+'. Możesz wrócić do nich poniżej lub zapisać wykonane serie.</p>':'')+
-      '<p>'+(current.testMode?'Tryb testowy bez historii i punktów.':'Po zapisie trening trafi do historii. CRUSH League sprawdzi punkty po synchronizacji.')+'</p>'+
-      '<p id="gl78SetMessage" class="error" role="alert"></p><button class="gl85-finish" onclick="gl85Finish()">'+(current.testMode?'Zakończ test':'Zapisz i zakończ trening')+'</button></section>':'';
-    var body=finishing?(pending.length?'<h2>Do zrobienia</h2>'+pending.join(''):'<p>Wszystkie zaplanowane ćwiczenia rozliczone.</p>')+(skips.length?'<h2>Celowo pominięte</h2>'+skips.join(''):'')+
-      '<button class="secondary" onclick="gl74ExportState()">Zapisz kopię na telefonie</button>':rows;
-    render('<main class="gl78-training gl85-overview"><button class="secondary" onclick="exercise()">← Wróć do ćwiczenia</button><header><div class="lux-kicker">'+h(current.training)+' · '+h(current.gym||'')+'</div><h1>'+(finishing?'Podsumowanie treningu':'Ćwiczenia w treningu')+'</h1><p>'+summary+'</p>'+(finishing?'':eta())+'</header>'+review+body+sessionSummary(current,true)+'</main>'+luxBottomNav('start'));
+    render('<main class="gl78-training gl85-overview"><button class="secondary" onclick="exercise()">← Wróć do ćwiczenia</button><header><div class="lux-kicker">'+h(current.training)+' · '+h(current.gym||'')+'</div><h1>Ćwiczenia w treningu</h1><p>'+summary+'</p>'+eta()+'</header>'+
+      '<p id="gl78SetMessage" class="error" role="alert"></p><button class="gl85-finish" onclick="confirmFinishWorkout()">'+(current.testMode?'Zakończ test':'Zakończ trening')+'</button>'+rows+'</main>'+luxBottomNav('start'));
   }
-  window.gl85Overview=function(){try{validScreen();showOverview(false);}catch(e){error(e);}};
-  window.gl85Finish=function(){try{validScreen();finishWorkout();}catch(e){error(e);}};
-  window.confirmFinishWorkout=function(){showOverview(true);};
+  window.gl85Overview=function(){try{validScreen();showOverview();}catch(e){error(e);}};
+  window.confirmFinishWorkout=window.gl85Finish=function(){
+    if(!current)return;
+    try{
+      validScreen();
+      var workout=current;
+      var incomplete=workout.exercises.some(function(e){
+        var p=exerciseProgress(e);
+        return p.state!=='complete'||p.missedWarmup;
+      });
+      var question=workout.testMode?'Zakończyć test bez zapisu w historii i bez punktów?':
+        'Czy na pewno chcesz zakończyć i zapisać trening?';
+      if(!confirm((incomplete?'Trening nie został wykonany do końca.\n\n':'')+question)){
+        if(document.getElementById('muSkipReason')||document.getElementById('skipReason'))exercise();
+        return;
+      }
+      validScreen();
+      if(current===workout)finishWorkout();
+    }catch(e){error(e);}
+  };
   function lastSet(e){for(var i=(e.sets||[]).length-1;i>=0;i--)if(!e.sets[i].skipped&&e.sets[i].s!=='pominięte')return e.sets[i];return null;}
   window.gl78CopySet=function(){try{var e=validScreen(),s=lastSet(e);if(!s)throw Error('Nie ma serii do powtórzenia.');['w','r','n'].forEach(function(k){var el=document.getElementById('s'+k);if(el)el.value=String(s[k]??(k==='w'?s.weight:k==='r'?s.reps:'')??'');});var status=document.getElementById('ss'),slot=planned(e)[(e.sets||[]).filter(function(x){return !x.skipped;}).length];if(status)status.value=T.suggestedStatus(e,previousExercise(e),slot);var n=document.getElementById('gl78SetMessage');if(n)n.textContent='Pola uzupełnione. Sprawdź i zapisz serię.';}catch(e){error(e);}};
   window.gl78EditSet=function(index){try{var e=validScreen(),s=e.sets[index];if(!s||s.skipped)throw Error('Tej pozycji nie można edytować jako serii.');editing={user:uid(),workout:workoutKey(current),exercise:idx,index:index,original:M.stable(s)};
@@ -25652,7 +25700,7 @@ clonePlanForGymV31=function(plan,gym){
     var statuses=T.statuses,status=T.suggestedStatus(e,last,slot);
     if(!slot&&sg.s==='rozgrzewka')status='rozgrzewka';
     var extraTimer=(current.training==='CORE'||e.timed||e.exerciseTimer)?'<details class="card"><summary>Timer ćwiczenia</summary><div id="exerciseTimer" class="timer">00:00</div><input id="exerciseTimerCustom" aria-label="Czas ćwiczenia w sekundach" inputmode="numeric"><button onclick="startExerciseTimer(0)">Start</button><button class="secondary" onclick="stopExerciseTimer()">Stop</button></details>':'';
-    render('<main class="gl78-training"><header><div class="lux-kicker">'+h(current.training)+' · '+h(current.gym||'')+'</div><div class="gl87-controls"><button class="gl85-counter secondary" onclick="gl85Overview()">Ćwiczenie '+(idx+1)+' z '+current.exercises.length+' · Lista ›</button><button type="button" class="gl85-counter gl87-pause secondary" onclick="gl87Pause()" aria-label="Wstrzymaj trening">Pauza</button></div><h1>'+h(e.name)+'</h1><p>Przerwa: '+h(restDescription(e))+' · Czas treningu: <span id="luxWorkoutClock">'+h(luxElapsedText())+'</span></p>'+eta()+'<div id="timer" class="timer" aria-label="Pozostały czas przerwy" aria-live="off">00:00</div></header>'+(current.testMode?'<p class="card">TRYB TESTOWY — bez zapisu historii.</p>':'')+extraTimer+'<section class="card"><details><summary>Ostatni wynik</summary><pre>'+h(lastResult)+'</pre></details><h2>Teraz: '+h(target)+'</h2>'+priorLine(T.nextTarget(current,idx,false))+hint(e,last,slot,sets)+'<details><summary>Cały cel i wskazówki</summary><pre>'+h(e.plan||'')+'</pre>'+(e.autoRestRecord?'<p>Automatyczna przerwa zależy od ciężaru.</p>':'')+(isBodyweightExercise(e)?'<p>0 = masa ciała; plus = dodatkowy ciężar; minus = asysta.</p>':'')+'</details>'+(exerciseProgress(e).state==='open'?'<button class="secondary gl85-defer" onclick="gl85Later()">Odłóż ćwiczenie na później</button>':'')+'</section><section class="card"><div class="gl78-entry"><label>Ciężar (kg)<input id="sw" inputmode="decimal" value="'+h(sg.w||'')+'"></label><label>Powtórzenia<input id="sr" inputmode="numeric" value="'+h(sg.r||'')+'"></label></div><label>Status serii<select id="ss">'+statuses.map(function(s){return '<option'+(s===status?' selected':'')+'>'+h(s)+'</option>';}).join('')+'</select></label><details><summary>Notatka do serii</summary><input id="sn" aria-label="Notatka do serii" value="'+h(sg.n||'')+'"></details><p id="gl78SetMessage" role="status" aria-live="polite"></p><button class="gl78-save" onclick="saveSet()">ZAPISZ SERIĘ + PRZERWA</button>'+(lastSet(e)?'<button class="secondary" onclick="gl78CopySet()">Powtórz poprzednią serię</button>':'')+'</section><section class="card"><h2>Zapisane serie ('+sets.length+')</h2>'+sets.map(function(s,i){return '<div class="gl78-saved"><span>'+h((i+1)+'. '+setText(s))+'</span>'+(!s.skipped?'<button class="secondary" aria-label="Edytuj serię '+(i+1)+'" onclick="gl78EditSet('+i+')">Edytuj</button>':'')+'</div>';}).join('')+(sets.length?'<button class="secondary" onclick="deleteLastSet()">Usuń ostatnią serię</button>':'')+'</section><div class="gl76-row-actions"><button class="secondary" onclick="skipExerciseView()">Pomiń ćwiczenie</button><button class="secondary" onclick="substituteExerciseView()">Zamień ćwiczenie</button></div><div class="gl76-row-actions"><button class="secondary" onclick="prevExercise()">Poprzednie</button><button onclick="nextExercise()">Następne</button></div><button onclick="confirmFinishWorkout()">Przejdź do zakończenia</button></main>'+luxBottomNav('start'));
+    render('<main class="gl78-training"><header><div class="lux-kicker">'+h(current.training)+' · '+h(current.gym||'')+'</div><div class="gl87-controls"><button class="gl85-counter secondary" onclick="gl85Overview()">Ćwiczenie '+(idx+1)+' z '+current.exercises.length+' · Lista ›</button><button type="button" class="gl85-counter gl87-pause secondary" onclick="gl87Pause()" aria-label="Wstrzymaj trening">Pauza</button></div><h1>'+h(e.name)+'</h1><p>Przerwa: '+h(restDescription(e))+' · Czas treningu: <span id="luxWorkoutClock">'+h(luxElapsedText())+'</span></p>'+eta()+'<div id="timer" class="timer" aria-label="Pozostały czas przerwy" aria-live="off">00:00</div></header>'+(current.testMode?'<p class="card">TRYB TESTOWY — bez zapisu historii.</p>':'')+extraTimer+'<section class="card"><details><summary>Ostatni wynik</summary><pre>'+h(lastResult)+'</pre></details><h2>Teraz: '+h(target)+'</h2>'+priorLine(T.nextTarget(current,idx,false))+hint(e,last,slot,sets)+'<details><summary>Cały cel i wskazówki</summary><pre>'+h(e.plan||'')+'</pre>'+(e.autoRestRecord?'<p>Automatyczna przerwa zależy od ciężaru.</p>':'')+(isBodyweightExercise(e)?'<p>0 = masa ciała; plus = dodatkowy ciężar; minus = asysta.</p>':'')+'</details>'+(exerciseProgress(e).state==='open'?'<button class="secondary gl85-defer" onclick="gl85Later()">Odłóż ćwiczenie na później</button>':'')+'</section><section class="card"><div class="gl78-entry"><label>Ciężar (kg)<input id="sw" inputmode="decimal" value="'+h(sg.w||'')+'"></label><label>Powtórzenia<input id="sr" inputmode="numeric" value="'+h(sg.r||'')+'"></label></div><label>Status serii<select id="ss">'+statuses.map(function(s){return '<option'+(s===status?' selected':'')+'>'+h(s)+'</option>';}).join('')+'</select></label><details><summary>Notatka do serii</summary><input id="sn" aria-label="Notatka do serii" value="'+h(sg.n||'')+'"></details><p id="gl78SetMessage" role="status" aria-live="polite"></p><button class="gl78-save" onclick="saveSet()">ZAPISZ SERIĘ + PRZERWA</button>'+(lastSet(e)?'<button class="secondary" onclick="gl78CopySet()">Powtórz poprzednią serię</button>':'')+'</section><section class="card"><h2>Zapisane serie ('+sets.length+')</h2>'+sets.map(function(s,i){return '<div class="gl78-saved"><span>'+h((i+1)+'. '+setText(s))+'</span>'+(!s.skipped?'<button class="secondary" aria-label="Edytuj serię '+(i+1)+'" onclick="gl78EditSet('+i+')">Edytuj</button>':'')+'</div>';}).join('')+(sets.length?'<button class="secondary" onclick="deleteLastSet()">Usuń ostatnią serię</button>':'')+'</section><div class="gl76-row-actions"><button class="secondary" onclick="skipExerciseView()">Pomiń ćwiczenie</button><button class="secondary" onclick="substituteExerciseView()">Zamień ćwiczenie</button></div><div class="gl76-row-actions"><button class="secondary" onclick="prevExercise()">Poprzednie</button><button onclick="nextExercise()">Następne</button></div><button onclick="confirmFinishWorkout()">Zakończ trening</button></main>'+luxBottomNav('start'));
     if(data.storageError)error(Error('Szkic czeka na zapis. '+GymLogStorage.saveAdvice(data.storageError)));
     rest.tick();luxStartWorkoutClock();
   };
@@ -25938,7 +25986,7 @@ clonePlanForGymV31=function(plan,gym){
     var flags=mode==='admin'?remote.profile.feature_flags||{}:glFlags()||{};
     if(mode==='owner'||flags.bodyWeight!==false)specs.push(['weight','Waga']);
     if(mode==='owner'||flags.mood!==false)specs.push(['mood','Samopoczucie']);
-    if(mode==='owner')specs.push(['footWalk','Paluch chodzenie'],['footPush','Paluch wybicie'],['rehab','Rehabilitacja stopy']);
+    if(mode==='owner'&&[log.footWalk,log.footPush,log.rehab].some(v=>String(v??'').trim()))specs.push(['footWalk','Paluch chodzenie'],['footPush','Paluch wybicie'],['rehab','Rehabilitacja stopy']);
     specs.push(['notes','Uwagi']);
     var meta=specs.map(function(pair){
       var k=pair[0],label=pair[1],value=log[k]??'';
@@ -26317,12 +26365,14 @@ clonePlanForGymV31=function(plan,gym){
     var eligible=qualifies(v);
     var message=eligible?'Spełniono warunki 5 pkt. Liga potwierdzi wynik po synchronizacji.':
       '0 pkt. Minimum to 30 minut, 3 różne ćwiczenia i 9 wykonanych serii.';
-    if(!confirm('Zapisać trening w historii razem z ćwiczeniami i seriami?\n\nCzas '+clock(v.durationSeconds)+' · Różne ćwiczenia '+v.exerciseCount+' · Serie '+v.setCount+'\n'+message))return;
+    var incomplete=s.queue?.length||s.items.some(function(e){return e.sets.length<e.goal;});
+    if(!confirm((incomplete?'Trening nie został wykonany do końca.\n\n':'')+'Czy na pewno chcesz zakończyć i zapisać trening?'))return;
     if(state()!==s||current||data.draft||GL_CLOUD_APPLYING||!GL_AUTH_READY){alert('Poczekaj na zakończenie synchronizacji i ponów zapis.');return;}
     var old=data.freeSessionsV1;
     if(old!=null&&!Array.isArray(old)){alert('Nieprawidłowa historia. Zapis został wstrzymany.');return;}
     if(old?.some(function(x){return x.id===v.id;})){alert('To podsumowanie jest już w historii. Nie dodano drugiego wpisu.');return;}
     s.saving=true;
+    v.finishedAt=new Date(s.started+v.durationSeconds*1000).toISOString();
     v.exercises=s.items.filter(function(e){return e.sets.length>0;}).map(function(e){
       return {name:e.name,goal:e.goal,sets:e.sets.map(function(t){return {kg:t.kg,reps:t.reps,rest:t.rest};})};
     });
@@ -26333,7 +26383,7 @@ clonePlanForGymV31=function(plan,gym){
     }
     clear();
     render('<main class="gl90-free"><section class="gl90-panel"><div class="gl90-tag">Trening bez planu</div><h1>Zapisano na telefonie</h1>'+
-      '<p class="gl90-info">'+h(message)+'</p>'+progress(v)+'</section><button class="gl90-primary" onclick="historyView()">Pokaż historię</button></main>'+luxBottomNav('workout'));
+      '<p class="gl90-info">'+h(message)+'</p>'+progress(v)+'</section><button class="gl90-primary" data-session="'+h(v.id)+'" onclick="GymLogLeague.freeSummary(this.dataset.session)">Podsumowanie treningu</button><button class="secondary" onclick="historyView()">Pokaż historię</button></main>'+luxBottomNav('workout'));
     if(window.gl92SyncFinished)window.gl92SyncFinished(v,true);
   }
   document.addEventListener('visibilitychange',tick);
@@ -26343,7 +26393,7 @@ clonePlanForGymV31=function(plan,gym){
 
 /* GL76_INSTALL_END */
 /* Local development candidate; not the unrecovered 0.75.16 archive. */
-VERSION="BETA 0.79.2";
+VERSION="BETA 0.79.3";
 
 /* 0.75.7: instant local boot. A network request must not hold the splash or
    replace a cached, resumable workout. No client data is cleared here. */
